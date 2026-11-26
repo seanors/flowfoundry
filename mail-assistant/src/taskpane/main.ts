@@ -1,0 +1,373 @@
+import { extractActionItems } from "../core/actionItems";
+import {
+  actionItemsPrompt,
+  dailyBriefPrompt,
+  draftReplyPrompt,
+  followUpPrompt,
+  summarizePrompt,
+  TONES,
+  type Tone,
+} from "../core/copilotPrompts";
+import { findAwaitingReplies, nudgeBody } from "../core/followups";
+import { commandForKey, isTypingTarget, SHORTCUTS, tomorrowMorning, type Command } from "../core/shortcuts";
+import { triageAll } from "../core/triage";
+import { BUCKETS, type Bucket, type FollowUp, type MailSummary, type TriageResult } from "../core/types";
+import { ENTRA_CLIENT_ID, loadSettings, saveSettings, type Settings } from "../services/config";
+import { GraphMailSource } from "../services/graphMailSource";
+import type { MailSource } from "../services/mailSource";
+import { MockMailSource } from "../services/mockMailSource";
+import { composeMessage, copyText, currentItem, inOutlook, onItemChanged, openMessage } from "../services/officeHost";
+
+type View = Bucket | "waiting";
+
+const state = {
+  source: null as unknown as MailSource,
+  settings: loadSettings(),
+  me: { name: "", address: "" },
+  mails: [] as MailSummary[],
+  triage: new Map<string, TriageResult>(),
+  followUps: [] as FollowUp[],
+  view: "important" as View,
+  selected: 0,
+  currentSubject: "",
+};
+
+const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
+
+function el<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  props: Partial<HTMLElementTagNameMap[K]> & Record<string, unknown> = {},
+  ...children: (Node | string | null | false)[]
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith("data-") || k.startsWith("aria-") || k === "role") node.setAttribute(k, String(v));
+    else (node as unknown as Record<string, unknown>)[k] = v;
+  }
+  for (const c of children) if (c) node.append(c);
+  return node;
+}
+
+let toastTimer = 0;
+function toast(msg: string) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => (t.hidden = true), 3500);
+}
+
+async function toCopilot(prompt: string) {
+  await copyText(prompt);
+  toast(
+    inOutlook()
+      ? "Prompt copied. Open Copilot (or the Inbox Flow agent) and paste with Ctrl+V."
+      : "Prompt copied. Paste it into Microsoft 365 Copilot.",
+  );
+}
+
+function relTime(iso: string): string {
+  const mins = Math.round((Date.now() - Date.parse(iso)) / 60_000);
+  if (mins < 60) return `${Math.max(mins, 1)}m`;
+  if (mins < 1440) return `${Math.round(mins / 60)}h`;
+  return `${Math.round(mins / 1440)}d`;
+}
+
+// ---------- data ----------
+
+async function refresh() {
+  try {
+    if (state.source.kind === "graph") {
+      const moved = await state.source.unsnoozeDue();
+      if (moved) toast(`${moved} snoozed email(s) are back in your inbox.`);
+    }
+    const since = new Date(Date.now() - state.settings.lookbackDays * 86_400_000).toISOString();
+    const [mails, sent, inbound] = await Promise.all([
+      state.source.inbox(),
+      state.source.sentSince(since),
+      state.source.inboundSince(since),
+    ]);
+    state.mails = mails;
+    state.triage = triageAll(mails, { me: state.me.address, ...state.settings });
+    state.followUps = findAwaitingReplies(sent, inbound, { me: state.me.address, waitDays: state.settings.waitDays });
+    render();
+  } catch (err) {
+    console.error(err);
+    toast(`Couldn't load mail: ${(err as Error).message}`);
+  }
+}
+
+function visibleMails(): MailSummary[] {
+  if (state.view === "waiting") return [];
+  return state.mails.filter((m) => state.triage.get(m.id)?.bucket === state.view);
+}
+
+function selectedMail(): MailSummary | undefined {
+  return visibleMails()[state.selected];
+}
+
+// ---------- rendering ----------
+
+function render() {
+  renderTabs();
+  renderList();
+}
+
+function renderTabs() {
+  const counts = new Map<Bucket, number>();
+  for (const m of state.mails) {
+    const b = state.triage.get(m.id)!.bucket;
+    counts.set(b, (counts.get(b) ?? 0) + 1);
+  }
+  const tab = (id: View, label: string, count: number, key: string) =>
+    el(
+      "button",
+      {
+        role: "tab",
+        "aria-selected": String(state.view === id),
+        title: `${label} (${key})`,
+        onclick: () => setView(id),
+      },
+      label,
+      el("span", { className: "count" }, String(count)),
+    );
+  $("#tabs").replaceChildren(
+    ...BUCKETS.map((b) => tab(b.id, b.label, counts.get(b.id) ?? 0, b.key)),
+    tab("waiting", "Waiting", state.followUps.length, "w"),
+  );
+}
+
+function renderList() {
+  const list = $("#list");
+  if (state.view === "waiting") return renderFollowUps(list);
+
+  const mails = visibleMails();
+  state.selected = Math.min(state.selected, Math.max(mails.length - 1, 0));
+  if (!mails.length) {
+    list.replaceChildren(el("div", { className: "empty" }, "Inbox zero here. ✓"));
+    return;
+  }
+  list.replaceChildren(
+    ...mails.map((m, i) => {
+      const t = state.triage.get(m.id)!;
+      const row = el(
+        "div",
+        {
+          className: `row${m.isRead ? " read" : ""}`,
+          role: "option",
+          tabIndex: -1,
+          "aria-selected": String(i === state.selected),
+          onclick: () => select(i),
+          ondblclick: () => openMessage(m.id),
+        },
+        el("span", { className: "from" }, m.flagged ? el("span", { className: "flag" }, "⚑ ") : null, m.from.name || m.from.address),
+        el("span", { className: "time" }, relTime(m.receivedDateTime)),
+        el("span", { className: "subject" }, m.subject),
+        el("span", { className: "preview" }, m.bodyPreview),
+        t.reasons.length && state.view === "important" ? el("span", { className: "why" }, t.reasons.join(" · ")) : null,
+        el(
+          "div",
+          { className: "row-actions" },
+          el("button", { title: "Archive (e)", onclick: (e: Event) => (e.stopPropagation(), run("archive")) }, "Done"),
+          el("button", { title: "Snooze (h)", onclick: (e: Event) => (e.stopPropagation(), run("snooze")) }, "Snooze"),
+          el("button", { title: "Flag (f)", onclick: (e: Event) => (e.stopPropagation(), run("flag")) }, m.flagged ? "Unflag" : "Flag"),
+          el("button", { title: "Copilot summary (s)", onclick: (e: Event) => (e.stopPropagation(), run("summarize")) }, "Summarize"),
+        ),
+      );
+      return row;
+    }),
+  );
+  list.children[state.selected]?.scrollIntoView({ block: "nearest" });
+}
+
+function renderFollowUps(list: HTMLElement) {
+  if (!state.followUps.length) {
+    list.replaceChildren(el("div", { className: "empty" }, "Nobody owes you a reply. ✓"));
+    return;
+  }
+  const firstName = state.me.name.split(" ")[0] ?? "";
+  list.replaceChildren(
+    ...state.followUps.map((f) => {
+      const to = f.sent.toRecipients.map((r) => r.name || r.address).join(", ");
+      return el(
+        "div",
+        { className: "row", role: "option", "aria-selected": "true" },
+        el("span", { className: "from" }, to),
+        el("span", { className: "time" }, `${f.daysWaiting}d waiting`),
+        el("span", { className: "subject" }, f.sent.subject),
+        el(
+          "div",
+          { className: "row-actions" },
+          el(
+            "button",
+            {
+              className: "primary",
+              title: "Opens a pre-filled draft for you to review and send",
+              onclick: () =>
+                composeMessage(
+                  f.sent.toRecipients.map((r) => r.address),
+                  `Re: ${f.sent.subject.replace(/^re:\s*/i, "")}`,
+                  nudgeBody(f, firstName),
+                ),
+            },
+            "Nudge",
+          ),
+          el("button", { onclick: () => toCopilot(followUpPrompt(f.sent.subject, to, f.daysWaiting)) }, "Copilot draft"),
+        ),
+      );
+    }),
+  );
+}
+
+async function renderCurrent() {
+  // In demo mode (no Outlook), preview the selected message instead of the open one.
+  const sel = selectedMail();
+  const item = (await currentItem()) ?? (!inOutlook() && sel ? { subject: sel.subject, body: sel.bodyPreview } : null);
+  const card = $("#current");
+  card.hidden = !item;
+  if (!item) return;
+  state.currentSubject = item.subject;
+  $("#current-subject").textContent = item.subject;
+  const actions = extractActionItems(item.body);
+  $("#action-list").replaceChildren(
+    ...(actions.length
+      ? actions.map((a) => el("li", {}, a.text, a.due ? el("span", { className: "due" }, ` — due ${a.due}`) : null))
+      : [el("li", {}, "No obvious requests found.")]),
+  );
+}
+
+// ---------- commands ----------
+
+function setView(v: View) {
+  state.view = v;
+  state.selected = 0;
+  render();
+  if (!inOutlook()) void renderCurrent();
+}
+
+function select(i: number) {
+  state.selected = i;
+  renderList();
+  if (!inOutlook()) void renderCurrent();
+}
+
+function subjectForPrompt(): string {
+  return selectedMail()?.subject ?? state.currentSubject;
+}
+
+async function mutate(action: () => Promise<void>, msg: string) {
+  try {
+    await action();
+    toast(msg);
+    await refresh();
+  } catch (err) {
+    toast(`Failed: ${(err as Error).message}`);
+  }
+}
+
+async function run(cmd: Command) {
+  const m = selectedMail();
+  const len = visibleMails().length;
+  switch (cmd) {
+    case "next":
+      return select(Math.min(state.selected + 1, Math.max(len - 1, 0)));
+    case "prev":
+      return select(Math.max(state.selected - 1, 0));
+    case "open":
+      return m && openMessage(m.id);
+    case "archive":
+      return m && mutate(() => state.source.archive(m.id), "Archived.");
+    case "snooze":
+      return m && mutate(() => state.source.snooze(m.id, tomorrowMorning()), "Snoozed until tomorrow 8:00.");
+    case "flag":
+      return m && mutate(() => state.source.setFlag(m.id, !m.flagged), m.flagged ? "Unflagged." : "Flagged.");
+    case "summarize":
+      return toCopilot(summarizePrompt(subjectForPrompt()));
+    case "actions":
+      return toCopilot(actionItemsPrompt(subjectForPrompt()));
+    case "reply":
+      return toCopilot(
+        draftReplyPrompt(subjectForPrompt(), $<HTMLSelectElement>("#tone").value as Tone, $<HTMLInputElement>("#intent").value),
+      );
+    case "followups":
+      return setView("waiting");
+    case "refresh":
+      return refresh();
+    case "help":
+      return $<HTMLDialogElement>("#help-dialog").showModal();
+    default:
+      if (cmd.startsWith("bucket:")) setView(BUCKETS[Number(cmd.slice(7))].id);
+  }
+}
+
+// ---------- settings ----------
+
+function openSettings() {
+  const dlg = $<HTMLDialogElement>("#settings-dialog");
+  const f = $<HTMLFormElement>("#settings-form");
+  (f.elements.namedItem("vipSenders") as HTMLTextAreaElement).value = state.settings.vipSenders.join(", ");
+  (f.elements.namedItem("internalDomains") as HTMLInputElement).value = state.settings.internalDomains.join(", ");
+  (f.elements.namedItem("waitDays") as HTMLInputElement).value = String(state.settings.waitDays);
+  dlg.onclose = async () => {
+    if (dlg.returnValue !== "save") return;
+    const list = (name: string) =>
+      (f.elements.namedItem(name) as HTMLInputElement).value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+    const next: Settings = {
+      ...state.settings,
+      vipSenders: list("vipSenders"),
+      internalDomains: list("internalDomains"),
+      waitDays: Math.max(1, Number((f.elements.namedItem("waitDays") as HTMLInputElement).value) || 2),
+    };
+    state.settings = next;
+    await saveSettings(next).catch(() => toast("Settings saved for this session only."));
+    await refresh();
+  };
+  dlg.showModal();
+}
+
+// ---------- boot ----------
+
+function wireStatic() {
+  $<HTMLSelectElement>("#tone").replaceChildren(...TONES.map((t) => el("option", { value: t.id }, t.label)));
+  $("#help-table").replaceChildren(
+    ...SHORTCUTS.map((s) => el("tr", {}, el("td", {}, el("kbd", {}, s.keys)), el("td", {}, s.label))),
+    el("tr", {}, el("td", {}, el("kbd", {}, "1–5")), el("td", {}, "Switch inbox")),
+  );
+  $("#btn-refresh").onclick = () => run("refresh");
+  $("#btn-help").onclick = () => run("help");
+  $("#btn-settings").onclick = openSettings;
+  $("#btn-brief").onclick = () => toCopilot(dailyBriefPrompt());
+  document.querySelectorAll<HTMLButtonElement>("[data-copilot]").forEach((b) => {
+    b.onclick = () => run(b.dataset.copilot as Command);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (isTypingTarget(e.target) || document.querySelector("dialog[open]")) return;
+    const cmd = commandForKey(e);
+    if (cmd) {
+      e.preventDefault();
+      void run(cmd);
+    }
+  });
+}
+
+async function boot() {
+  const outlook = inOutlook();
+  state.source = outlook && ENTRA_CLIENT_ID ? new GraphMailSource() : new MockMailSource();
+  $("#mode").textContent = state.source.kind === "graph" ? "Connected" : "Demo data";
+  wireStatic();
+  try {
+    state.me = await state.source.me();
+  } catch (err) {
+    toast(`Sign-in failed: ${(err as Error).message}`);
+    return;
+  }
+  await refresh();
+  await renderCurrent();
+  onItemChanged(() => void renderCurrent());
+}
+
+if (typeof Office !== "undefined") Office.onReady(() => void boot());
+else void boot();

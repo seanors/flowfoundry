@@ -1,0 +1,147 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "0.1.0",
+  "id": "1d88bcfb-e211-4c5a-af3e-64958b145742",
+  "developer": {
+    "name": "Inbox Flow (internal)",
+    "websiteUrl": "https://localhost:3000",
+    "privacyUrl": "https://localhost:3000/privacy.html",
+    "termsOfUseUrl": "https://localhost:3000/privacy.html"
+  },
+  "name": {
+    "short": "Inbox Flow",
+    "full": "Inbox Flow - keyboard-first triage with Copilot"
+  },
+  "description": {
+    "short": "Split inbox, snooze, follow-ups and one-key Copilot actions for Outlook.",
+    "full": "Inbox Flow adds a keyboard-first triage pane to Outlook: a split inbox (Important, Other, Newsletters, Notifications, Calendar), one-key archive/snooze/flag, a Waiting-for-reply list with review-before-send nudges, and one-click Microsoft 365 Copilot prompts for summaries, action items and replies in your voice. It also ships an Inbox Flow Copilot agent. All data stays in Microsoft 365; the add-in has no backend and never sends mail on its own."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#1F4E79",
+  "localizationInfo": {
+    "defaultLanguageTag": "en-us"
+  },
+  "validDomains": [
+    "localhost:3000"
+  ],
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        {
+          "name": "MailboxItem.Read.User",
+          "type": "Delegated"
+        }
+      ]
+    }
+  },
+  "extensions": [
+    {
+      "requirements": {
+        "scopes": [
+          "mail"
+        ],
+        "capabilities": [
+          {
+            "name": "Mailbox",
+            "minVersion": "1.10"
+          }
+        ]
+      },
+      "runtimes": [
+        {
+          "requirements": {
+            "capabilities": [
+              {
+                "name": "Mailbox",
+                "minVersion": "1.10"
+              }
+            ]
+          },
+          "id": "TaskPaneRuntime",
+          "type": "general",
+          "code": {
+            "page": "https://localhost:3000/taskpane.html"
+          },
+          "lifetime": "short",
+          "actions": [
+            {
+              "id": "TaskPaneRuntimeShow",
+              "type": "openPage",
+              "pinnable": true
+            }
+          ]
+        }
+      ],
+      "ribbons": [
+        {
+          "contexts": [
+            "mailRead"
+          ],
+          "tabs": [
+            {
+              "builtInTabId": "TabDefault",
+              "groups": [
+                {
+                  "id": "msgReadGroup",
+                  "label": "Inbox Flow",
+                  "icons": [
+                    {
+                      "size": 16,
+                      "url": "https://localhost:3000/assets/icon-16.png"
+                    },
+                    {
+                      "size": 32,
+                      "url": "https://localhost:3000/assets/icon-32.png"
+                    },
+                    {
+                      "size": 80,
+                      "url": "https://localhost:3000/assets/icon-80.png"
+                    }
+                  ],
+                  "controls": [
+                    {
+                      "id": "msgReadOpenPaneButton",
+                      "type": "button",
+                      "label": "Inbox Flow",
+                      "icons": [
+                        {
+                          "size": 16,
+                          "url": "https://localhost:3000/assets/icon-16.png"
+                        },
+                        {
+                          "size": 32,
+                          "url": "https://localhost:3000/assets/icon-32.png"
+                        },
+                        {
+                          "size": 80,
+                          "url": "https://localhost:3000/assets/icon-80.png"
+                        }
+                      ],
+                      "supertip": {
+                        "title": "Inbox Flow",
+                        "description": "Triage, follow-ups and Copilot actions. Pin it to keep it open."
+                      },
+                      "actionId": "TaskPaneRuntimeShow"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "inboxFlowAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "inbox-flow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keyboard-first inbox triage for Outlook, with Microsoft 365 Copilot as the AI layer.",
+  "type": "module",
+  "scripts": {
+    "certs": "office-addin-dev-certs install",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/make-icons.mjs",
+    "package": "node scripts/package-app.mjs"
+  },
+  "dependencies": {
+    "@azure/msal-browser": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/office-js": "^1.0.0",
+    "office-addin-dev-certs": "^2.0.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
+}
