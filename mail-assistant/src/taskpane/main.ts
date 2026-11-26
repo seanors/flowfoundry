@@ -1,4 +1,5 @@
 import { extractActionItems } from "../core/actionItems";
+import { aiRestrictionFor, exclusionClause } from "../core/aiPolicy";
 import {
   actionItemsPrompt,
   dailyBriefPrompt,
@@ -30,6 +31,7 @@ const state = {
   view: "important" as View,
   selected: 0,
   currentSubject: "",
+  currentParticipants: [] as string[],
 };
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
@@ -212,7 +214,15 @@ function renderFollowUps(list: HTMLElement) {
             },
             "Nudge",
           ),
-          el("button", { onclick: () => toCopilot(followUpPrompt(f.sent.subject, to, f.daysWaiting)) }, "Copilot draft"),
+          el(
+            "button",
+            {
+              onclick: () =>
+                aiBlocked(f.sent.toRecipients.map((r) => r.address)) ||
+                toCopilot(followUpPrompt(f.sent.subject, to, f.daysWaiting)),
+            },
+            "Copilot draft",
+          ),
         ),
       );
     }),
@@ -222,11 +232,14 @@ function renderFollowUps(list: HTMLElement) {
 async function renderCurrent() {
   // In demo mode (no Outlook), preview the selected message instead of the open one.
   const sel = selectedMail();
-  const item = (await currentItem()) ?? (!inOutlook() && sel ? { subject: sel.subject, body: sel.bodyPreview } : null);
+  const item =
+    (await currentItem()) ??
+    (!inOutlook() && sel ? { subject: sel.subject, body: sel.bodyPreview, participants: participantsOf(sel) } : null);
   const card = $("#current");
   card.hidden = !item;
   if (!item) return;
   state.currentSubject = item.subject;
+  state.currentParticipants = item.participants;
   $("#current-subject").textContent = item.subject;
   const actions = extractActionItems(item.body);
   $("#action-list").replaceChildren(
@@ -253,6 +266,22 @@ function select(i: number) {
 
 function subjectForPrompt(): string {
   return selectedMail()?.subject ?? state.currentSubject;
+}
+
+function participantsOf(m: MailSummary): string[] {
+  return [m.from, ...m.toRecipients, ...m.ccRecipients].map((a) => a.address);
+}
+
+/** Returns true (and explains) when client engagement terms bar AI for this email. */
+function aiBlocked(participants: string[]): boolean {
+  const hit = aiRestrictionFor(participants, state.settings.aiRestricted);
+  if (hit) toast(`Copilot is off for ${hit} (client AI restriction). Handle this one manually.`);
+  return Boolean(hit);
+}
+
+function aiBlockedForSelection(): boolean {
+  const m = selectedMail();
+  return aiBlocked(m ? participantsOf(m) : state.currentParticipants);
 }
 
 async function mutate(action: () => Promise<void>, msg: string) {
@@ -282,10 +311,13 @@ async function run(cmd: Command) {
     case "flag":
       return m && mutate(() => state.source.setFlag(m.id, !m.flagged), m.flagged ? "Unflagged." : "Flagged.");
     case "summarize":
+      if (aiBlockedForSelection()) return;
       return toCopilot(summarizePrompt(subjectForPrompt()));
     case "actions":
+      if (aiBlockedForSelection()) return;
       return toCopilot(actionItemsPrompt(subjectForPrompt()));
     case "reply":
+      if (aiBlockedForSelection()) return;
       return toCopilot(
         draftReplyPrompt(subjectForPrompt(), $<HTMLSelectElement>("#tone").value as Tone, $<HTMLInputElement>("#intent").value),
       );
@@ -308,6 +340,7 @@ function openSettings() {
   (f.elements.namedItem("vipSenders") as HTMLTextAreaElement).value = state.settings.vipSenders.join(", ");
   (f.elements.namedItem("internalDomains") as HTMLInputElement).value = state.settings.internalDomains.join(", ");
   (f.elements.namedItem("waitDays") as HTMLInputElement).value = String(state.settings.waitDays);
+  (f.elements.namedItem("aiRestricted") as HTMLTextAreaElement).value = state.settings.aiRestricted.join(", ");
   dlg.onclose = async () => {
     if (dlg.returnValue !== "save") return;
     const list = (name: string) =>
@@ -319,6 +352,7 @@ function openSettings() {
       ...state.settings,
       vipSenders: list("vipSenders"),
       internalDomains: list("internalDomains"),
+      aiRestricted: list("aiRestricted"),
       waitDays: Math.max(1, Number((f.elements.namedItem("waitDays") as HTMLInputElement).value) || 2),
     };
     state.settings = next;
@@ -339,7 +373,7 @@ function wireStatic() {
   $("#btn-refresh").onclick = () => run("refresh");
   $("#btn-help").onclick = () => run("help");
   $("#btn-settings").onclick = openSettings;
-  $("#btn-brief").onclick = () => toCopilot(dailyBriefPrompt());
+  $("#btn-brief").onclick = () => toCopilot(dailyBriefPrompt() + exclusionClause(state.settings.aiRestricted));
   document.querySelectorAll<HTMLButtonElement>("[data-copilot]").forEach((b) => {
     b.onclick = () => run(b.dataset.copilot as Command);
   });

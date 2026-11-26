@@ -134,3 +134,17 @@ describe("prompts & shortcuts", () => {
     expect([d.getDate(), d.getHours(), d.getMinutes()]).toEqual([27, 8, 0]);
   });
 });
+
+import { aiRestrictionFor, exclusionClause } from "../src/core/aiPolicy";
+
+describe("client AI restrictions", () => {
+  it("blocks any email involving a restricted domain or address", () => {
+    expect(aiRestrictionFor(["me@firm.com", "cfo@noai-client.com"], ["@noai-client.com"])).toBe("@noai-client.com");
+    expect(aiRestrictionFor(["a@other.com"], ["@noai-client.com", "x@y.com"])).toBeNull();
+    expect(aiRestrictionFor(["X@Y.com"], ["x@y.com"])).toBe("x@y.com");
+  });
+  it("adds an exclusion clause to the daily brief only when needed", () => {
+    expect(exclusionClause([])).toBe("");
+    expect(exclusionClause(["@noai-client.com"])).toMatch(/Exclude any email.*@noai-client\.com/);
+  });
+});

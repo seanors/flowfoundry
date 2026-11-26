@@ -47,6 +47,7 @@ Delegated access means the add-in can only reach what the signed-in user already
 | Exfiltration to third parties | CSP `connect-src` limited to Microsoft endpoints; no backend; no AI calls |
 | Accidental sends / wrong recipient | No `Mail.Send`; every outgoing message goes through Outlook compose and the user |
 | Cross-client data leakage in AI drafts | Agent instructions forbid reusing one client's content for another; Copilot honours sensitivity labels |
+| AI use on clients whose contracts restrict it | "No-AI clients" list disables Copilot handoff for those emails and excludes them from the daily brief |
 | Supply chain | 1 runtime dependency (Microsoft MSAL); lockfile committed; run `npm audit` before each release; hosting origin controlled by IT |
 | Over-privilege | Delegated only, no app-only permissions, no shared mailbox access |
 

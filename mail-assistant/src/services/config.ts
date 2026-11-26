@@ -13,6 +13,8 @@ export const GRAPH_SCOPES = ["User.Read", "Mail.ReadWrite"];
 export interface Settings extends Omit<TriageConfig, "me"> {
   waitDays: number;
   lookbackDays: number;
+  /** Clients whose engagement terms restrict AI use: addresses or @domains. */
+  aiRestricted: string[];
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -22,6 +24,7 @@ export const DEFAULT_SETTINGS: Settings = {
     .map((d: string) => d.trim())
     .filter(Boolean),
   waitDays: 2,
+  aiRestricted: [],
   lookbackDays: 14,
 };
 

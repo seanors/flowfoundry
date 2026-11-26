@@ -7,6 +7,7 @@ export function inOutlook(): boolean {
 export interface CurrentItem {
   subject: string;
   body: string;
+  participants: string[];
 }
 
 export function currentItem(): Promise<CurrentItem | null> {
@@ -14,7 +15,13 @@ export function currentItem(): Promise<CurrentItem | null> {
   if (!item || typeof item.subject !== "string") return Promise.resolve(null);
   return new Promise((resolve) =>
     item.body.getAsync(Office.CoercionType.Text, (r) =>
-      resolve({ subject: item.subject, body: r.status === Office.AsyncResultStatus.Succeeded ? r.value : "" }),
+      resolve({
+        subject: item.subject,
+        body: r.status === Office.AsyncResultStatus.Succeeded ? r.value : "",
+        participants: [item.from, ...(item.to ?? []), ...(item.cc ?? [])]
+          .filter(Boolean)
+          .map((a) => a.emailAddress),
+      }),
     ),
   );
 }

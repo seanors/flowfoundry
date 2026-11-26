@@ -49,19 +49,24 @@
 | **Action items** | Instant offline extraction (requests + due phrases, ignores quoted history). "Action items" button → Copilot for the full version | `src/core/actionItems.ts` |
 | **AI drafting** | Tone presets (concise/friendly/formal/accept/decline) + optional intent → Copilot prompt that says "match my Sent Items style; no invented facts; [placeholders]" | `src/core/copilotPrompts.ts` |
 | **Daily brief** | One click → Copilot prompt for reply-today / waiting / deadlines | footer button |
+| **No-AI clients** | Addresses/@domains whose engagement terms restrict AI. Copilot actions are disabled for those emails, and the daily brief excludes them | `src/core/aiPolicy.ts` |
 | **Copilot agent** | Declarative agent with BDO-appropriate instructions (no definitive tax/audit opinions in drafts, no cross-client leakage, user always sends) | `appPackage/declarativeAgent.json` |
 
 ## 4. Time-boxed plan
 
+**Rules until approved:** no sideloading, no client email, no dev tooling installed on the work laptop without a software request. Build and demo on synthetic data elsewhere.
+
 | Box | Duration | Outcome | Exit criteria |
 |---|---|---|---|
-| **0. Access check** | 2 days | Know your deployment path | Answers to the 5 questions in the Security Brief §7 |
-| **1. Demo** ✅ | done | Runs in a browser with demo data | `npm run dev`, tests green |
-| **2. Approval** | 1–2 weeks (IT-dependent) | Entra app registration + admin consent, hosting origin agreed | Client ID issued; pilot deploy to you only |
-| **3. Pilot (you)** | 1 week | Running on your mailbox | Tune triage weights and VIPs; daily use for 5 days |
-| **4. Harden** | 1 week | Error handling, paging > 75 msgs, telemetry-free diagnostics, accessibility pass | No P1 bugs; WCAG AA keyboard/contrast |
-| **5. Copilot actions (v2)** | 2 weeks | Agent calls add-in actions, no clipboard step | Behind a feature flag; IT re-review if scopes change |
-| **6. Team pilot** | 2 weeks | 5–10 colleagues | Feedback survey; go/no-go for wider rollout |
+| **0. Access check** ✅ | done | Approval path identified | Firm policy and contacts found |
+| **1. Demo** ✅ | done | Runs in a browser with synthetic data | `npm run dev`, tests green |
+| **2. Submit** | 1 day | AI agent intake + one consolidated IT service request (M365/Outlook, Entra, hosting, InfoSec) + note to AI governance | Ticket and intake reference numbers |
+| **3. Engagement check** | parallel, 2–3 days | MSA/SOW reviewed for active clients; "No-AI clients" list populated | List ready before any client email |
+| **4. Approval** | 2–4 weeks (IT-dependent) | Risk tier, app registration and consent, hosting origin, deployment route | Written approvals; client ID issued |
+| **5. Pilot (you)** | 1 week | Deployed to you only via the approved route | 5 days of daily use; tune triage weights and VIPs |
+| **6. Harden** | 1 week | Paging > 75 msgs, error handling, accessibility pass, any IT findings fixed | No P1 bugs; IT conditions met |
+| **7. Copilot actions (v2)** | 2 weeks | Agent calls add-in actions, no clipboard step | Re-submitted as a material change |
+| **8. Team pilot** | 2 weeks | 5–10 colleagues | Agent Registry approval; feedback survey |
 
 ## 5. Backlog (post-v1)
 
