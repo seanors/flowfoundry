@@ -20,7 +20,7 @@ export function WorkflowCard({
 
   return (
     <Link href={href} className="group block h-full">
-      <article className="flex h-full flex-col rounded-xl border border-black/8 bg-white p-6 transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-black/5">
+      <article className="flex h-full flex-col rounded-xl border border-white/8 bg-surface p-6 transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-black/5">
         <span
           className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${accent.bgClass} ${accent.textClass}`}
         >
@@ -40,7 +40,7 @@ export function WorkflowCard({
           {tools.map((tool) => (
             <span
               key={tool}
-              className="rounded-md bg-foundry-white px-2.5 py-1 text-xs text-forge-black/70 ring-1 ring-black/5"
+              className="rounded-md bg-foundry-white px-2.5 py-1 text-xs text-forge-black/70 ring-1 ring-white/5"
             >
               {tool}
             </span>

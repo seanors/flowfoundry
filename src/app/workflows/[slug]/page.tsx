@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CopyButton } from "@/components/copy-button";
+import { Footer } from "@/components/footer";
+import { Navbar } from "@/components/navbar";
+import { categories } from "@/data/categories";
 import { getWorkflowBySlug, workflows } from "@/data/workflows";
+import { getCategoryAccent } from "@/lib/categoryColors";
 import { truncateDescription } from "@/lib/seo";
-
-const categoryStyles: Record<string, string> = {
-  "Project Management": "bg-forge-blue/10 text-forge-blue",
-  "Knowledge Management": "bg-flow-purple/10 text-flow-purple",
-  Operations: "bg-forge-black/5 text-forge-black/70",
-};
 
 type WorkflowPageProps = {
   params: { slug: string };
@@ -56,42 +55,34 @@ export default function WorkflowPage({ params }: WorkflowPageProps) {
     notFound();
   }
 
-  const categoryClass =
-    categoryStyles[workflow.category] ??
-    "bg-forge-black/5 text-forge-black/70";
+  const accent = getCategoryAccent(workflow.category);
+  const categoryClass = `${accent.bgClass} ${accent.textClass}`;
+  const category = categories.find((c) => c.name === workflow.category);
+  const published = new Date(`${workflow.publishedAt}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
   return (
-    <div className="min-h-screen bg-foundry-white">
-      <header className="border-b border-black/5 bg-foundry-white">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4 sm:px-8">
-          <Link
-            href="/"
-            className="text-lg font-medium tracking-tight text-forge-black"
-          >
-            FlowFoundry
-          </Link>
-          <Link
-            href="/#featured"
-            className="text-sm text-forge-black/70 transition-colors hover:text-forge-black"
-          >
-            All workflows
-          </Link>
-        </div>
-      </header>
-
+    <>
+      <Navbar />
+      <main className="min-h-screen">
       <article className="mx-auto max-w-3xl px-6 py-16 sm:px-8 sm:py-20">
-        <span
+        <Link
+          href={category ? `/categories/${category.slug}` : "/explore"}
           className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${categoryClass}`}
         >
           {workflow.category}
-        </span>
+        </Link>
 
         <h1 className="mt-6 text-3xl font-semibold tracking-tight text-forge-black sm:text-4xl lg:text-5xl">
           {workflow.title}
         </h1>
 
         <p className="mt-4 text-sm text-muted-foreground">
-          {workflow.difficulty} · {workflow.timeSaved}
+          {workflow.difficulty} · {workflow.timeSaved} · Published {published}
         </p>
 
         <section className="mt-14">
@@ -150,7 +141,7 @@ export default function WorkflowPage({ params }: WorkflowPageProps) {
             {workflow.tools.map((tool) => (
               <span
                 key={tool}
-                className="rounded-md bg-white px-3 py-1.5 text-sm text-forge-black/80 ring-1 ring-black/10"
+                className="rounded-md bg-surface px-3 py-1.5 text-sm text-forge-black/80 ring-1 ring-white/10"
               >
                 {tool}
               </span>
@@ -159,10 +150,11 @@ export default function WorkflowPage({ params }: WorkflowPageProps) {
         </section>
 
         <section className="mt-14">
-          <h2 className="text-xl font-semibold text-forge-black">
-            Example Prompt
-          </h2>
-          <pre className="mt-4 overflow-x-auto rounded-xl border border-black/10 bg-white p-5 text-left text-sm leading-relaxed text-forge-black/90 whitespace-pre-wrap font-mono select-all">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold text-forge-black">Example Prompt</h2>
+            <CopyButton text={workflow.prompt} />
+          </div>
+          <pre className="mt-4 overflow-x-auto rounded-xl border border-line bg-surface p-5 text-left text-sm leading-relaxed text-forge-black/90 whitespace-pre-wrap font-mono select-all">
             {workflow.prompt}
           </pre>
         </section>
@@ -190,15 +182,17 @@ export default function WorkflowPage({ params }: WorkflowPageProps) {
           </ul>
         </section>
 
-        <div className="mt-16 border-t border-black/5 pt-8">
+        <div className="mt-16 border-t border-white/5 pt-8">
           <Link
-            href="/"
-            className="text-sm font-medium text-forge-blue hover:underline"
+            href="/explore"
+            className="inline-block py-2 text-sm font-medium text-forge-blue hover:underline"
           >
-            ← Back to FlowFoundry
+            ← Back to the library
           </Link>
         </div>
       </article>
-    </div>
+      </main>
+      <Footer />
+    </>
   );
 }

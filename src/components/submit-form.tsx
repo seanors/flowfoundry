@@ -14,7 +14,7 @@ const subjectOptions = [
 type Status = "idle" | "loading" | "success" | "error";
 
 const fieldClass =
-  "mt-2 w-full rounded-lg border border-black/10 bg-white px-4 py-3 text-base text-forge-black placeholder:text-muted-foreground focus:border-forge-blue focus:outline-none focus:ring-2 focus:ring-forge-blue/20";
+  "mt-2 w-full rounded-lg border border-white/10 bg-surface px-4 py-3 text-base text-forge-black placeholder:text-muted-foreground focus:border-forge-blue focus:outline-none focus:ring-2 focus:ring-forge-blue/20";
 
 export function SubmitForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -71,7 +71,7 @@ export function SubmitForm() {
   if (status === "success") {
     return (
       <div
-        className="rounded-xl border border-black/8 bg-white px-6 py-10 text-center sm:px-10"
+        className="rounded-xl border border-white/8 bg-surface px-6 py-10 text-center sm:px-10"
         role="status"
         aria-live="polite"
       >
@@ -96,7 +96,7 @@ export function SubmitForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-black/8 bg-white px-6 py-8 sm:px-10 sm:py-10"
+      className="rounded-xl border border-white/8 bg-surface px-6 py-8 sm:px-10 sm:py-10"
       noValidate
     >
       {/* Web3Forms honeypot — leave empty; hide from users */}

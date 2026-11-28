@@ -5,6 +5,7 @@ export const workflows: Workflow[] = [
     id: "1",
     title: "Create Executive Status Reports with AI",
     slug: "create-executive-status-reports-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn scattered project updates into a clear, executive-ready status report in minutes. This workflow helps you pull highlights, risks, and next steps from notes, tickets, and Slack threads into a polished narrative your leadership team can scan in under five minutes.",
     category: "Project Management",
@@ -67,6 +68,7 @@ Raw updates:
     id: "2",
     title: "Generate a Project Plan with AI",
     slug: "generate-a-project-plan-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn a rough project brief into a structured project plan—phases, milestones, sequenced tasks, owners, and dependencies—in a fraction of the time it takes to build one from a blank page. This workflow converts what you already know about a project into a first draft you refine, so kickoff planning takes minutes instead of half a day.",
     category: "Project Management",
@@ -121,6 +123,7 @@ Sequence the tasks logically and flag anywhere you're making an assumption I sho
     id: "3",
     title: "Create a Project Charter with AI",
     slug: "create-a-project-charter-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn a loose idea into a crisp one-page charter—objectives, scope boundaries, stakeholders, and success criteria—that gets everyone aligned before work starts. This workflow drafts the scaffolding so you can focus on the judgment calls: what's actually in scope and which metrics matter.",
     category: "Project Management",
@@ -166,6 +169,7 @@ For anything I haven't given you, mark it [NEEDS INPUT] rather than guessing. Ke
     id: "4",
     title: "Summarize Project Meetings with AI",
     slug: "summarize-project-meetings-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn a messy meeting transcript or your rough notes into a clean summary with decisions, action items, and owners—so nothing gets lost and everyone leaves aligned. This workflow makes the write-up that usually never happens actually happen, in under ten minutes.",
     category: "Project Management",
@@ -216,6 +220,7 @@ Meeting notes / transcript:
     id: "5",
     title: "Analyze Project Risks with AI",
     slug: "analyze-project-risks-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Surface the risks you haven't thought of yet, then rank them by likelihood and impact—turning a vague sense of unease into a structured risk register. This workflow uses AI as a brainstorming partner that isn't anchored to your assumptions, so your blind spots become visible.",
     category: "Project Management",
@@ -261,6 +266,7 @@ Push beyond the obvious—include risks I'm likely to overlook. Flag any that de
     id: "6",
     title: "Create a RAID Log with AI",
     slug: "create-a-raid-log-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Stand up a complete RAID log—Risks, Assumptions, Issues, and Dependencies—from your project context, with owners, impact levels, and action plans already scaffolded. This workflow gets the single most useful project-governance document started in minutes instead of an afternoon.",
     category: "Project Management",
@@ -311,6 +317,7 @@ For each entry give a short description, a suggested owner role, and a suggested
     id: "7",
     title: "Prepare Stakeholder Updates with AI",
     slug: "prepare-stakeholder-updates-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Tailor the same project update to different audiences—executives, clients, the working team—so each group gets the right altitude and detail without you rewriting from scratch three times. This workflow turns one set of facts into audience-appropriate communications in minutes.",
     category: "Project Management",
@@ -358,6 +365,7 @@ Keep the facts consistent across all versions—only the altitude, detail, and t
     id: "8",
     title: "Create Project Timelines with AI",
     slug: "create-project-timelines-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Convert a task list into a realistic timeline—milestones laid out against your deadline, dependencies respected, and the critical path visible. This workflow works backwards from your target date so you can see immediately whether the plan is achievable.",
     category: "Project Management",
@@ -409,6 +417,7 @@ State any assumptions you're making about sequencing or duration so I can correc
     id: "9",
     title: "Prioritize a Project Backlog with AI",
     slug: "prioritize-a-project-backlog-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Take a sprawling, unranked backlog and get a defensible prioritization—by value, effort, and urgency—with the reasoning made explicit so you can defend the order to stakeholders. This workflow turns 'everything is important' into a ranked, actionable list.",
     category: "Project Management",
@@ -455,6 +464,7 @@ Call out any trade-offs or close calls where two items are hard to separate, and
     id: "10",
     title: "Run Project Retrospectives with AI",
     slug: "run-project-retrospectives-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn raw retro input—what went well, what didn't, scattered team comments—into themed insights and concrete, owned action items that actually change how the next project runs. This workflow makes retrospectives produce change instead of just venting.",
     category: "Project Management",
@@ -503,6 +513,7 @@ Keep it constructive and concrete—avoid vague advice like "communicate better.
     id: "11",
     title: "Build SOPs with AI",
     slug: "build-sops-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn a process that lives in someone's head into a clear, step-by-step standard operating procedure anyone on the team can follow. This workflow drafts a structured SOP from a walkthrough of how you actually do the task, so documenting tribal knowledge stops being the chore you keep postponing.",
     category: "Knowledge Management",
@@ -560,6 +571,7 @@ Make each step concrete—name exact tools and expected outcomes. Where my walkt
     id: "12",
     title: "Create Durable Meeting Documentation with AI",
     slug: "create-durable-meeting-documentation-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn recurring meetings into a maintained knowledge record—decisions, rationale, and context that stay useful months later—rather than notes that rot in someone's inbox. This workflow builds the institutional memory layer, distinct from a quick post-meeting recap.",
     category: "Knowledge Management",
@@ -611,6 +623,7 @@ Prioritize capturing the "why" behind decisions. If the reasoning isn't clear fr
     id: "13",
     title: "Organize Messy Notes with AI",
     slug: "organize-messy-notes-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn a pile of scattered, half-finished notes into a structured, categorized, and findable set of knowledge—without spending a weekend on it. This workflow uses AI to impose structure on the chaos so your notes become an asset instead of a graveyard.",
     category: "Knowledge Management",
@@ -662,6 +675,7 @@ Keep the structure simple and practical—no more categories than I actually nee
     id: "14",
     title: "Summarize Long Documents with AI",
     slug: "summarize-long-documents-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Get the substance of a long report, contract, or research paper in minutes—with the key points, decisions required, and details that matter to you specifically, not a generic abstract. This workflow makes AI summarize for your purpose, not just compress the text.",
     category: "Knowledge Management",
@@ -716,6 +730,7 @@ If anything is ambiguous or seems important but unclear, flag it rather than smo
     id: "15",
     title: "Build an Internal Knowledge Base with AI",
     slug: "build-an-internal-knowledge-base-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Design and populate a knowledge base that people actually use—the right structure, the articles that matter most, and a consistent format—instead of an empty wiki that everyone ignores. This workflow uses AI to plan the architecture and draft the first articles from what your team already knows.",
     category: "Knowledge Management",
@@ -767,6 +782,7 @@ Use a consistent article format (purpose, steps/answer, related links). Flag whe
     id: "16",
     title: "Create FAQs with AI",
     slug: "create-faqs-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn the questions your team or customers keep asking into a clear, well-organized FAQ that actually answers them—drafted from your support threads, docs, and Slack history. This workflow deflects repeat questions by capturing the answers once, properly.",
     category: "Knowledge Management",
@@ -817,6 +833,7 @@ Keep answers practical and jargon-free. Don't invent answers—mark gaps as [NEE
     id: "17",
     title: "Create Onboarding Documentation with AI",
     slug: "create-onboarding-documentation-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Build a structured onboarding guide that gets new hires productive fast—covering what they need, in what order, without you rewriting it for every new person. This workflow turns scattered onboarding knowledge into a repeatable first-weeks plan.",
     category: "Knowledge Management",
@@ -869,6 +886,7 @@ Sequence things so prerequisites come first. Flag anything that looks missing fo
     id: "18",
     title: "Extract Insights from PDFs with AI",
     slug: "extract-insights-from-pdfs-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Pull the specific data, findings, or answers you need out of dense PDFs—reports, research, financial statements—without reading all fifty pages. This workflow turns static documents into something you can interrogate directly.",
     category: "Knowledge Management",
@@ -918,6 +936,7 @@ If a figure comes from a table, flag it so I know to double-check it. If somethi
     id: "19",
     title: "Build Decision Logs with AI",
     slug: "build-decision-logs-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Capture the decisions your team makes—what was decided, why, and by whom—in a consistent, searchable log so you stop relitigating settled questions. This workflow makes decision-recording fast enough that it actually happens.",
     category: "Knowledge Management",
@@ -970,6 +989,7 @@ Keep it concise and consistent. If the reasoning or alternatives aren't clear fr
     id: "20",
     title: "Run Structured Research with AI",
     slug: "run-structured-research-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Go from a research question to an organized, synthesized brief—key findings, sources, and open questions—instead of a pile of open tabs. This workflow is about synthesis and structure, not just asking AI a question and taking the first answer.",
     category: "Knowledge Management",
@@ -1025,6 +1045,7 @@ Flag any claim I should verify before relying on it. Don't present uncertain thi
     id: "21",
     title: "Manage Your Email with AI",
     slug: "manage-your-email-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Cut the time your inbox eats each day—triage what matters, draft replies in your voice, and turn long threads into clear next actions. This workflow keeps you in control of what gets sent while AI handles the reading and first-draft writing.",
     category: "Productivity",
@@ -1074,6 +1095,7 @@ Keep the draft tight. Flag anything where you're unsure of a fact or commitment 
     id: "22",
     title: "Create Daily Plans with AI",
     slug: "create-daily-plans-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn a chaotic to-do list and a full calendar into a realistic plan for the day—time-blocked, prioritized, and honest about what actually fits. This workflow helps you start the day with a plan instead of a pile.",
     category: "Productivity",
@@ -1126,6 +1148,7 @@ Produce a realistic time-blocked plan that works around my meetings. Put demandi
     id: "23",
     title: "Run Weekly Reviews with AI",
     slug: "run-weekly-reviews-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Do a proper weekly review in fifteen minutes—reflect on what got done, surface what slipped, and set focused priorities for the week ahead. This workflow makes the habit sustainable by removing the friction that usually kills it.",
     category: "Productivity",
@@ -1177,6 +1200,7 @@ Keep it honest and concise. Push me gently on anything I seem to be avoiding, bu
     id: "24",
     title: "Prioritize Your Tasks with AI",
     slug: "prioritize-your-tasks-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Cut through an overwhelming personal task list to the few things that actually matter today—weighing urgency, importance, effort, and your real energy. This workflow is about personal daily prioritization under real constraints, not project planning.",
     category: "Productivity",
@@ -1232,6 +1256,7 @@ Explain your reasoning briefly so I can overrule you where you're missing contex
     id: "25",
     title: "Improve Your Writing with AI",
     slug: "improve-your-writing-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Sharpen anything you write—emails, docs, posts—for clarity, tone, and concision, while keeping it unmistakably in your own voice. This workflow uses AI as an editor that improves your draft rather than a ghostwriter that replaces it.",
     category: "Productivity",
@@ -1284,6 +1309,7 @@ Show your edited version, but preserve my voice and phrasing where it's working.
     id: "26",
     title: "Keep Up With Your Reading Using AI",
     slug: "keep-up-with-your-reading-using-ai",
+    publishedAt: "2026-07-20",
     description:
       "Stay current in your field without drowning—turn the newsletters, articles, and saved links you never get to into quick, personalized digests. This workflow is about your ongoing reading habit, not one-off work documents.",
     category: "Productivity",
@@ -1334,6 +1360,7 @@ Then, across all of them, note any common themes or genuinely new developments I
     id: "27",
     title: "Build a Learning Plan with AI",
     slug: "build-a-learning-plan-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn 'I want to learn X' into a structured, realistic learning path—sequenced topics, good resources, and milestones that fit the time you actually have. This workflow replaces aimless tutorial-hopping with a plan you can follow.",
     category: "Productivity",
@@ -1385,6 +1412,7 @@ For any specific course, book, or resource you name, tell me to verify it exists
     id: "28",
     title: "Design Personal Workflows with AI",
     slug: "design-personal-workflows-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn the repetitive things you do every week into repeatable personal systems—checklists, templates, and routines—so you stop reinventing them each time. This workflow helps you build the personal operating procedures that quietly save hours.",
     category: "Productivity",
@@ -1436,6 +1464,7 @@ Keep it lightweight and practical—something I'll actually use, not an elaborat
     id: "29",
     title: "Build a Personal Knowledge System with AI",
     slug: "build-a-personal-knowledge-system-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Set up a durable second brain—a personal system where notes, ideas, and references are captured and organized so you can actually find and use them later. This workflow is about building and maintaining an ongoing system, not a one-time notes cleanup.",
     category: "Productivity",
@@ -1485,6 +1514,7 @@ Favor something sustainable over something elaborate. If PARA isn't the best fit
     id: "30",
     title: "Improve Your Communication with AI",
     slug: "improve-your-communication-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Handle the tricky conversations better—difficult feedback, a delicate message, a high-stakes ask—by pressure-testing your approach and wording before you hit send or walk into the room. This workflow is a rehearsal partner for the messages that matter.",
     category: "Productivity",
@@ -1537,6 +1567,7 @@ Don't just soften everything—if I'm being unclear, unfair, or avoiding the rea
     id: "31",
     title: "Map Business Processes with AI",
     slug: "map-business-processes-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn a process that only exists in people's heads into a clear, visual map of every step, handoff, and decision point—so you can see how work actually flows before you try to improve it. This workflow gets the as-is picture on paper fast.",
     category: "Operations",
@@ -1587,6 +1618,7 @@ Where the flow is unclear or a step seems to be missing, ask me rather than gues
     id: "32",
     title: "Automate Recurring Reports with AI",
     slug: "automate-recurring-reports-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Build a repeatable reporting pipeline—define the structure once, then regenerate the report each period from fresh data in minutes instead of rebuilding it by hand. This workflow is about the reusable system, not a one-off write-up.",
     category: "Operations",
@@ -1636,6 +1668,7 @@ Keep the structure consistent and reusable. Flag where I'll need to add human an
     id: "33",
     title: "Analyze Customer Feedback with AI",
     slug: "analyze-customer-feedback-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn hundreds of reviews, survey responses, and support tickets into clear themes, sentiment, and prioritized actions—instead of a spreadsheet no one has time to read. This workflow finds the signal in feedback at a scale humans can't manually process.",
     category: "Operations",
@@ -1687,6 +1720,7 @@ Base themes on what's actually in the feedback—don't invent issues that aren't
     id: "34",
     title: "Write Decision Proposals with AI",
     slug: "write-decision-proposals-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Turn a recommendation into a clear decision document that drives action—options weighed, tradeoffs explicit, and a recommendation stakeholders can actually say yes to. This workflow is forward-looking: it helps make a decision, not just record one.",
     category: "Operations",
@@ -1740,6 +1774,7 @@ Represent every option fairly, including the ones I'm not recommending. Keep it 
     id: "35",
     title: "Improve Workflows with AI",
     slug: "improve-workflows-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Take a process that works but drags—too many steps, too much waiting, too much rework—and find where the time actually goes and what to streamline. This workflow uses AI to spot the bottlenecks and redundancies you've stopped noticing.",
     category: "Operations",
@@ -1791,6 +1826,7 @@ Then suggest a streamlined version, ranked by effort vs. time saved. Flag where 
     id: "36",
     title: "Build Dashboards with AI",
     slug: "build-dashboards-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Figure out what to actually put on an operational dashboard—the metrics that drive decisions, not vanity numbers—and how to structure it so people use it. This workflow helps you design the dashboard before you build it.",
     category: "Operations",
@@ -1841,6 +1877,7 @@ Bias toward fewer, decision-driving metrics over comprehensiveness. For each met
     id: "37",
     title: "Run Operational Reviews with AI",
     slug: "run-operational-reviews-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Prepare and structure a recurring operational review—pull the story out of the metrics, surface what needs attention, and frame the discussion so the meeting drives decisions. This workflow turns a data dump into a focused review.",
     category: "Operations",
@@ -1892,6 +1929,7 @@ Focus the agenda on exceptions and decisions. Flag where you'd want more context
     id: "38",
     title: "Document and Analyze Processes with AI",
     slug: "document-and-analyze-processes-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Capture how a process actually works and analyze it for problems in one pass—the as-is flow, the pain points, and where it breaks down. This workflow pairs documentation with diagnosis, distinct from writing step-by-step SOPs for execution.",
     category: "Operations",
@@ -1940,6 +1978,7 @@ Probe me with questions about where things go wrong or get worked around—those
     id: "39",
     title: "Improve Team Communication Systems with AI",
     slug: "improve-team-communication-systems-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Fix the team-level communication that's not working—unclear channels, meetings that could be updates, information that doesn't reach the right people—by designing better cadences and structures. This workflow is about team systems, not individual conversations.",
     category: "Operations",
@@ -1992,6 +2031,7 @@ Adapt to a team of my size and setup. Favor fewer, well-defined norms over an el
     id: "40",
     title: "Analyze Business Problems with AI",
     slug: "analyze-business-problems-with-ai",
+    publishedAt: "2026-07-20",
     description:
       "Break a messy, ambiguous business problem into its parts—root causes, contributing factors, and a structured path to a solution—instead of jumping to the first fix. This workflow brings analytical structure to problems that feel too tangled to start on.",
     category: "Operations",
@@ -2043,6 +2083,7 @@ Challenge my framing if the problem I've described looks like a symptom of somet
     id: "41",
     title: "Build a Research Agent",
     slug: "build-a-research-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an AI agent that runs multi-step research on a topic—searching, gathering, and synthesizing across sources—so you get a structured brief instead of doing the digging yourself. This workflow covers designing the agent's task, sources, and guardrails.",
     category: "AI Agents",
@@ -2093,6 +2134,7 @@ Cite sources for every factual claim. Never present something you couldn't verif
     id: "42",
     title: "Build a Meeting Assistant Agent",
     slug: "build-a-meeting-assistant-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an agent that handles the meeting lifecycle—capturing notes, extracting decisions and action items, and routing follow-ups—so the admin around meetings runs itself. This workflow covers designing it with the right human checkpoints.",
     category: "AI Agents",
@@ -2145,6 +2187,7 @@ Do NOT treat follow-ups as sent—present them for my approval. Flag any owner o
     id: "43",
     title: "Build an Executive Assistant Agent",
     slug: "build-an-executive-assistant-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an agent that helps run your day—triaging inputs, drafting responses, prepping for what's ahead, and surfacing what needs your attention—as a personal chief of staff. This workflow covers scoping it safely, starting with low-risk tasks.",
     category: "AI Agents",
@@ -2198,6 +2241,7 @@ Present everything for my review. Never treat a draft as sent or a decision as m
     id: "44",
     title: "Build a Customer Support Agent",
     slug: "build-a-customer-support-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an agent that drafts accurate support responses from your knowledge base and past tickets—handling common questions fast while keeping a human on anything sensitive. This workflow covers grounding it in real answers and setting escalation rules.",
     category: "AI Agents",
@@ -2253,6 +2297,7 @@ Draft for my approval. When in doubt, escalate rather than guess—a wrong answe
     id: "45",
     title: "Build a Sales Research Agent",
     slug: "build-a-sales-research-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an agent that researches prospects and accounts before calls—pulling company context, recent news, and relevant talking points into a prep brief—so you walk in informed without an hour of manual digging. This workflow covers designing accurate, verifiable prep.",
     category: "AI Agents",
@@ -2303,6 +2348,7 @@ Cite sources for factual claims. Clearly flag anything you couldn't verify—I d
     id: "46",
     title: "Build a Competitive Intelligence Agent",
     slug: "build-a-competitive-intelligence-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an agent that tracks competitors—monitoring their announcements, changes, and positioning—and digests it into periodic updates, so you stay informed without manually checking a dozen sources. This workflow covers scoping accurate, sourced monitoring.",
     category: "AI Agents",
@@ -2352,6 +2398,7 @@ Only report developments you can source. Do not invent or infer changes that are
     id: "47",
     title: "Build a Data Analysis Agent",
     slug: "build-a-data-analysis-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an agent that explores a dataset, runs the analysis, and explains what it found in plain language—so you can ask questions of your data without writing every query yourself. This workflow covers verifying its work so you don't act on wrong numbers.",
     category: "AI Agents",
@@ -2405,6 +2452,7 @@ Show your reasoning so I can check it. Don't present an uncertain result as defi
     id: "48",
     title: "Build a Content Workflow Agent",
     slug: "build-a-content-workflow-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an agent that moves content through its stages—from brief to draft to formatted, platform-ready output—so your publishing pipeline runs with less manual handoff. This workflow covers keeping editorial judgment and brand voice in human hands.",
     category: "AI Agents",
@@ -2454,6 +2502,7 @@ Stay close to my brand voice—flag where you're unsure of tone. Don't publish o
     id: "49",
     title: "Build a Document Review Agent",
     slug: "build-a-document-review-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an agent that reviews documents against a checklist or standard—flagging issues, gaps, and risks for a human to confirm—so first-pass review scales without a person reading every line. This workflow covers using it as a flagging aid, never the final word.",
     category: "AI Agents",
@@ -2509,6 +2558,7 @@ These are candidates for my review, not conclusions. You may miss things and rai
     id: "50",
     title: "Build a Knowledge Assistant Agent",
     slug: "build-a-knowledge-assistant-agent",
+    publishedAt: "2026-07-20",
     description:
       "Set up an agent that answers questions from your team's own documents and knowledge base—so people get accurate, sourced answers instantly instead of searching or asking around. This workflow covers grounding it in your content and citing sources.",
     category: "AI Agents",
@@ -2564,6 +2614,7 @@ Accuracy and honesty matter more than completeness. A cited "I don't know" is be
     id: "51",
     title: "Automate Data Entry Between Apps",
     slug: "automate-data-entry-between-apps",
+    publishedAt: "2026-07-20",
     description:
       "Stop copying the same information from one tool into another by hand—set up a no-code automation that moves data between your apps automatically whenever something happens. This workflow covers designing a reliable trigger-and-action flow and testing it before it goes live.",
     category: "Automation",
@@ -2619,6 +2670,7 @@ Keep it simple—one clean flow I can build and trust. Note where I'd use Zapier
     id: "52",
     title: "Build a Lead Capture Automation",
     slug: "build-a-lead-capture-automation",
+    publishedAt: "2026-07-20",
     description:
       "Make sure no lead ever falls through the cracks—automatically route new inquiries from forms, email, or ads into your CRM, notify the right person, and kick off follow-up. This workflow covers designing the routing and the guardrails so leads are handled fast and consistently.",
     category: "Automation",
@@ -2670,6 +2722,7 @@ Recommend starting with one source. Tell me where Zapier vs. Make fits, and flag
     id: "53",
     title: "Automate Notifications and Alerts",
     slug: "automate-notifications-and-alerts",
+    publishedAt: "2026-07-20",
     description:
       "Get told the moment something important happens—a big deal closes, a metric crosses a threshold, a task goes overdue—instead of finding out when you next check. This workflow covers designing alerts that inform without becoming noise you learn to ignore.",
     category: "Automation",
@@ -2720,6 +2773,7 @@ Then tell me which of these are genuinely alert-worthy vs. better as a periodic 
     id: "54",
     title: "Sync Data Across Your Tools",
     slug: "sync-data-across-your-tools",
+    publishedAt: "2026-07-20",
     description:
       "Keep the same information consistent everywhere it lives—so updating a record in one tool updates it in the others, and your systems stop disagreeing with each other. This workflow covers designing a reliable sync and avoiding the loops and conflicts that trip people up.",
     category: "Automation",
@@ -2772,6 +2826,7 @@ Steer me toward the simplest reliable design. Warn me clearly about anything tha
     id: "55",
     title: "Automate Recurring Task Creation",
     slug: "automate-recurring-task-creation",
+    publishedAt: "2026-07-20",
     description:
       "Stop manually recreating the same tasks every week, month, or project kickoff—have them generated automatically on a schedule or trigger, fully assigned and ready. This workflow covers setting up recurring and templated task automation that stays reliable.",
     category: "Automation",
@@ -2825,6 +2880,7 @@ Keep it simple and reliable. Tell me if my PM tool's native recurring features w
     id: "56",
     title: "Automate File Organization and Backups",
     slug: "automate-file-organization-and-backups",
+    publishedAt: "2026-07-20",
     description:
       "Keep files sorted and backed up without thinking about it—automatically route new documents to the right folders, rename them consistently, and copy important ones to backup. This workflow covers setting up file automations that run quietly in the background.",
     category: "Automation",
@@ -2877,6 +2933,7 @@ Keep it simple—this is a good first automation. Tell me the Zapier or Make set
     id: "57",
     title: "Build an Approval Workflow Automation",
     slug: "build-an-approval-workflow-automation",
+    publishedAt: "2026-07-20",
     description:
       "Turn a messy approval chain—expense requests, content sign-offs, time off—into an automated flow that routes each request to the right approver, tracks status, and nudges when it stalls. This workflow covers designing the routing and keeping a human decision at each gate.",
     category: "Automation",
@@ -2929,6 +2986,7 @@ Keep humans in control of decisions. Recommend the right tool and flag where it 
     id: "58",
     title: "Automate Social Media Posting",
     slug: "automate-social-media-posting",
+    publishedAt: "2026-07-20",
     description:
       "Keep a consistent posting schedule without living in each platform—queue content once and have it publish across channels automatically, on schedule. This workflow covers automating the mechanics of publishing while keeping a human eye on what actually goes out.",
     category: "Automation",
@@ -2979,6 +3037,7 @@ Do NOT design anything that auto-generates and auto-posts unreviewed content—I
     id: "59",
     title: "Connect AI to Your Automations",
     slug: "connect-ai-to-your-automations",
+    publishedAt: "2026-07-20",
     description:
       "Add an AI step inside a no-code automation—so a flow can summarize, categorize, extract, or draft as it runs, not just move data. This workflow covers combining automation platforms with AI while keeping the reliability an automation needs.",
     category: "Automation",
@@ -3029,6 +3088,7 @@ Prioritize reliability. Warn me where an AI step introduces unpredictability, an
     id: "60",
     title: "Automate Report Generation and Delivery",
     slug: "automate-report-generation-and-delivery",
+    publishedAt: "2026-07-20",
     description:
       "Have recurring reports build and send themselves—pull the data, assemble the report, and deliver it to the right people on schedule, without you touching it each period. This workflow covers automating the full pipeline while keeping accuracy checks in place.",
     category: "Automation",
@@ -3075,7 +3135,187 @@ Prioritize accuracy over full automation—I'd rather approve before send than d
       },
     ],
   },
+{
+    id: "61",
+    title: "Chase Overdue Deliverables with Tiered Follow-Up Drafts",
+    slug: "chase-overdue-deliverables-with-tiered-follow-up-drafts",
+    publishedAt: "2026-11-30",
+    description:
+      "Turn a tracker of late items into follow-up emails that get firmer the longer something is overdue—one consolidated draft per recipient, ready for you to review and send. Built from a real escalation flow used to chase deliverables across 20+ jurisdictions.",
+    category: "Operations",
+    difficulty: "Intermediate",
+    timeSaved: "Save 2-4 hours per chase cycle",
+    audience: [
+      "Operations and program leads",
+      "Compliance and reporting coordinators",
+      "Anyone who depends on other teams to deliver on time",
+    ],
+    problem:
+      "When you coordinate work across many teams, late items pile up in a tracker and every week you write the same follow-ups by hand. Tone is inconsistent—too soft for items weeks overdue, too harsh for ones a day late—and people who own several late items get several separate emails instead of one clear list.",
+    solution:
+      "Sort overdue items into tiers by days late, give each tier its own tone (friendly nudge, firm reminder, escalation with a manager copied), and group everything by recipient so each person gets one email listing all their open items. AI drafts the wording from the tracker; you review before anything is sent. Once the logic works by hand, the same rules can run as an automation that only produces drafts.",
+    steps: [
+      "Export or copy the overdue rows from your tracker: item, owner, owner's email, due date, and days overdue.",
+      "Agree your tiers up front, for example 1–7 days (friendly), 8–21 days (firm) and 22+ days (escalate, copy the manager).",
+      "Paste the rows into the prompt below. Ask for one draft per recipient that lists all of that person's items in a small table.",
+      "Check every draft: names, dates, and whether anything was already delivered but not yet updated in the tracker.",
+      "Send from your own mailbox and note the date sent in the tracker so the next cycle knows who was already chased.",
+      "When the tiers feel right, move the logic into Power Automate or Make so it creates the drafts on a schedule—still leaving sending to you.",
+    ],
+    prompt: `You are helping me chase overdue deliverables. Below is a table of late items with owner, owner email, due date and days overdue.
+
+Rules:
+- Tier 1 (1–7 days overdue): friendly, assume it slipped.
+- Tier 2 (8–21 days): firm, ask for a committed date.
+- Tier 3 (22+ days): escalation; say I am copying their manager and ask for a call if it can't be delivered this week.
+- A person's tone follows their MOST overdue item.
+
+Write ONE email per recipient:
+1. Subject line that names the number of open items
+2. Short opening in the right tone
+3. A table of their items: item, due date, days overdue
+4. A clear ask with a date
+5. Sign-off from me
+
+Do not invent items, dates or names. If a row is missing an owner or email, list it separately at the end under "Needs an owner".
+
+Overdue items:
+"""
+[PASTE TRACKER ROWS HERE]
+"""`,
+    tools: ["Claude", "Power Automate", "Excel"],
+    resources: [
+      {
+        title: "Power Automate documentation",
+        type: "Docs",
+        url: "https://learn.microsoft.com/en-us/power-automate/",
+      },
+    ],
+  },
+{
+    id: "62",
+    title: "File Every Meeting Transcript as a Searchable Note",
+    slug: "file-every-meeting-transcript-as-a-searchable-note",
+    publishedAt: "2026-11-30",
+    description:
+      "Stop copying transcripts between apps. Route every recorded meeting into one knowledge base each night, with a clear title, tags and action items, so you can find what was decided months later.",
+    category: "Knowledge Management",
+    difficulty: "Intermediate",
+    timeSaved: "Save 1-2 hours/week",
+    audience: [
+      "People who record most of their meetings",
+      "Managers running several client or project threads",
+      "Anyone whose notes are spread across three apps",
+    ],
+    problem:
+      "Meeting recorders are everywhere now—your notes app, a wearable, the video call itself—and each keeps its transcripts in its own silo. They arrive with titles like 'Meeting 14:02', nobody tags them, and when you need to know what was agreed with a client in March you search four places and still miss it.",
+    solution:
+      "Pick one home for meeting knowledge (a Notion database works well) and give it a fixed set of properties: descriptive title, date, client or project, type, and action items. Then let AI do the filing: each night, new transcripts are pulled in, retitled from their content, tagged, and summarized into decisions and actions. Anything it can't confidently classify is left blank for you to review rather than guessed.",
+    steps: [
+      "Create the knowledge base with the properties you'll actually filter by: title, date, client/project, meeting type, decisions, action items.",
+      "List where your transcripts come from today (Notion AI notes, a recording device, Teams or Zoom) and how each can export or be read.",
+      "Use the prompt below on one transcript to agree the title style, tags and summary format.",
+      "Set a nightly scheduled task (Claude, Make or Power Automate) that brings in new transcripts and fills the properties.",
+      "Tell it to leave the client or project blank when it isn't clear, and review those few each week.",
+      "Rename empty or failed recordings clearly so they're easy to delete in bulk.",
+    ],
+    prompt: `File this meeting transcript in my knowledge base.
+
+Return:
+1. Title: a descriptive name from the content (e.g. "Q1 vendor pricing review"), never "Meeting" plus a timestamp
+2. Date: [from the recording]
+3. Client / project: only if clearly stated; otherwise leave blank and say "needs review"
+4. Meeting type: one of [internal, client, vendor, 1:1, interview]
+5. Decisions: one line each
+6. Action items: owner – action – due date ([TBD] if not said)
+7. Three tags I could search for later
+
+If the transcript is empty or unusable, say so in one line instead.
+
+Transcript:
+"""
+[PASTE TRANSCRIPT HERE]
+"""`,
+    tools: ["Claude", "Notion AI", "Power Automate"],
+    resources: [
+      {
+        title: "Notion API documentation",
+        type: "Docs",
+        url: "https://developers.notion.com/",
+      },
+    ],
+  },
+{
+    id: "63",
+    title: "Vet a Claude Plugin Before You Install It",
+    slug: "vet-a-claude-plugin-before-you-install-it",
+    publishedAt: "2026-11-30",
+    description:
+      "Viral lists of 'free Claude plugins' mix excellent tools with risky ones and inflated numbers. This workflow gives you a 10-minute check for what a plugin really installs, who maintains it, and where your data goes—before it runs on your machine.",
+    category: "AI Agents",
+    difficulty: "Beginner",
+    timeSaved: "Save hours of cleanup per bad install",
+    audience: [
+      "Anyone using Claude Code or other AI coding agents",
+      "Managers deciding which tools their team may install",
+      "People who save 'top plugins' lists from social media",
+    ],
+    problem:
+      "Plugins and skills run with real access to your files and terminal. Lists shared on social media often quote star counts that don't match GitHub, mix official tools with ones that route your prompts through unknown model providers, and say nothing about telemetry, paid trials or what gets installed in the background.",
+    solution:
+      "Before installing, have AI read the repository for you and answer a short, fixed set of questions: is it official or community, is it maintained, what does it actually install (hooks, background services, scripts), does it send data anywhere, and does it need accounts or payment. Prefer plugins from official marketplaces, and keep anything that touches client or company data off work machines unless IT has approved it.",
+    steps: [
+      "Open the plugin's real page: the GitHub repository or the official plugin listing—never just the screenshot in a list.",
+      "Note the true star count, last commit date, license and whether it appears in an official marketplace.",
+      "Paste the README (and install script if there is one) into the prompt below.",
+      "Read the red flags it finds, especially telemetry, third-party model routing, paid trials and background services.",
+      "Decide: install, install on a personal machine only, or skip. Write the decision down so you don't re-check it next month.",
+      "If you install, turn off telemetry where offered and restart your tool.",
+    ],
+    prompt: `Review this AI plugin before I install it. I'll paste its README and any install script.
+
+Answer each, quoting the README where you can:
+1. Who publishes it? Official vendor, known company or individual?
+2. Is it maintained? (last update, open issues, number of commits if shown)
+3. What exactly does it install? (skills, hooks, background services, ports, other packages)
+4. Does it send data anywhere? (telemetry, cloud sync, third-party model providers)
+5. Does it need an account, API key or payment? Any trial that asks for a card?
+6. What could go wrong if I used it with confidential work files?
+
+Then give a verdict: install / personal machine only / skip—with one sentence why.
+
+README and install script:
+"""
+[PASTE HERE]
+"""`,
+    tools: ["Claude", "Claude Code"],
+    resources: [
+      {
+        title: "Claude plugin directory",
+        type: "Directory",
+        url: "https://claude.com/plugins",
+      },
+      {
+        title: "Claude Code Setup (official, read-only plugin)",
+        type: "Tool",
+        url: "https://claude.com/plugins/claude-code-setup",
+      },
+    ],
+  },
 ];
+
+/** Workflows sorted newest first (ties keep library order). */
+export function getWorkflowsByNewest(): Workflow[] {
+  return [...workflows].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+/** Workflows from the most recent publish date — the current week's drop. */
+export function getLatestDrop(): Workflow[] {
+  const sorted = getWorkflowsByNewest();
+  if (sorted.length === 0) return [];
+  const latest = sorted[0].publishedAt;
+  return sorted.filter((w) => w.publishedAt === latest);
+}
 
 export function getWorkflowBySlug(slug: string): Workflow | undefined {
   return workflows.find((workflow) => workflow.slug === slug);

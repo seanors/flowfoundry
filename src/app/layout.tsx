@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-});
 
 const siteDescription =
   "A curated library of practical AI workflows for knowledge workers—ready-to-use plays for projects, productivity, ops, and more.";
@@ -14,6 +12,11 @@ const ogImage = {
   width: 1200,
   height: 630,
   alt: "FlowFoundry — Practical AI workflows for how you work",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0C0B12",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -48,7 +51,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} antialiased`}>{children}</body>
+      <body>
+        <div className="ff-grain" aria-hidden="true" />
+        {children}
+      </body>
     </html>
   );
 }

@@ -2,76 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
+/* FlowFoundry — dark editorial theme.
+   The shadcn-style HSL variables below are dark values; the brand tokens
+   (forge-black = ink, foundry-white = ground, surface, line, ink.*) live in
+   tailwind.config.ts. */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --sidebar: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 249 24% 6%;
+    --foreground: 255 18% 96%;
+    --card: 250 24% 10%;
+    --card-foreground: 255 18% 96%;
+    --popover: 250 24% 10%;
+    --popover-foreground: 255 18% 96%;
+    --primary: 255 18% 96%;
+    --primary-foreground: 249 24% 6%;
+    --secondary: 250 22% 13%;
+    --secondary-foreground: 255 18% 96%;
+    --muted: 250 22% 13%;
+    --muted-foreground: 249 13% 73%;
+    --accent: 250 22% 13%;
+    --accent-foreground: 255 18% 96%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 255 18% 96%;
+    --border: 251 18% 19%;
+    --input: 251 18% 19%;
+    --ring: 255 92% 76%;
+    --chart-1: 255 92% 76%;
+    --chart-2: 218 100% 74%;
+    --chart-3: 158 64% 52%;
+    --chart-4: 36 86% 72%;
+    --chart-5: 339 77% 79%;
+    --radius: 0.75rem;
+    --sidebar: 250 24% 10%;
+    --sidebar-foreground: 255 18% 96%;
+    --sidebar-primary: 255 92% 76%;
+    --sidebar-primary-foreground: 249 24% 6%;
+    --sidebar-accent: 250 22% 13%;
+    --sidebar-accent-foreground: 255 18% 96%;
+    --sidebar-border: 251 18% 19%;
+    --sidebar-ring: 255 92% 76%;
+    color-scheme: dark;
   }
 }
 
@@ -79,7 +49,264 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-foundry-white text-forge-black;
+    @apply bg-foundry-white font-sans text-forge-black antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+  ::selection {
+    background: rgba(167, 139, 250, 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Film grain over the whole page */
+  .ff-grain {
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 60;
+    background-image: url("/grain.png");
+    background-size: 256px 256px;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    animation: ff-grain 1.2s steps(6) infinite;
+  }
+
+  /* Hero atmosphere: dot grid + drifting light */
+  .ff-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .ff-dots {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: radial-gradient(rgba(196, 181, 253, 0.18) 1px, transparent 1.2px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+    animation: ff-dots 40s linear infinite;
+  }
+  .ff-orb {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+  }
+  .ff-orb-a {
+    width: 520px;
+    height: 520px;
+    left: -120px;
+    top: -80px;
+    background: #6d28d9;
+    animation: ff-drift-a 22s ease-in-out infinite alternate;
+  }
+  .ff-orb-b {
+    width: 460px;
+    height: 460px;
+    right: -100px;
+    top: 180px;
+    background: #1d4ed8;
+    animation: ff-drift-b 26s ease-in-out infinite alternate;
+  }
+  .ff-orb-c {
+    width: 300px;
+    height: 300px;
+    left: 40%;
+    bottom: -160px;
+    background: #db2777;
+    opacity: 0.25;
+    animation: ff-drift-a 30s ease-in-out infinite alternate-reverse;
+  }
+
+  /* Entrance: staggered rise */
+  .ff-rise {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: ff-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .ff-d1 { animation-delay: 0.08s; }
+  .ff-d2 { animation-delay: 0.2s; }
+  .ff-d3 { animation-delay: 0.34s; }
+  .ff-d4 { animation-delay: 0.48s; }
+  .ff-d5 { animation-delay: 0.62s; }
+
+  /* Headline shimmer */
+  .ff-shine {
+    background: linear-gradient(100deg, #f3f2f7 0%, #f3f2f7 35%, #c4b5fd 45%, #93c5fd 55%, #f3f2f7 65%, #f3f2f7 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ff-shine 7s ease-in-out infinite;
+  }
+
+  /* Live dot pulse */
+  .ff-pulse {
+    position: relative;
+  }
+  .ff-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 99px;
+    border: 2px solid #4ade80;
+    animation: ff-ping 2s ease-out infinite;
+  }
+
+  /* Console: rotating light around the frame + gentle float */
+  .ff-console-wrap {
+    position: relative;
+    border-radius: 21px;
+    padding: 1px;
+    background: conic-gradient(from var(--ff-a, 0deg), #2a2738 0deg, #2a2738 250deg, #a78bfa 300deg, #7aa7ff 330deg, #2a2738 360deg);
+    animation: ff-spin 6s linear infinite, ff-float 8s ease-in-out infinite;
+  }
+  .ff-caret {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: #c4b5fd;
+    vertical-align: -2px;
+    margin-left: 2px;
+    animation: ff-blink 1s steps(1) infinite;
+  }
+  .ff-out {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: ff-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+
+  /* Tool marquee */
+  .ff-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .ff-track {
+    display: flex;
+    gap: 48px;
+    width: max-content;
+    animation: ff-marquee 38s linear infinite;
+  }
+
+  /* Cards: lift + glow on hover */
+  .ff-card {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s, box-shadow 0.35s;
+  }
+  .ff-card:hover {
+    transform: translateY(-4px);
+    border-color: #5b4f86;
+    box-shadow: 0 18px 50px -20px rgba(124, 58, 237, 0.55);
+  }
+
+  /* Blueprint grid texture */
+  .ff-blueprint {
+    background-image: linear-gradient(rgba(122, 167, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(122, 167, 255, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* Slow light sweep (newsletter panel) */
+  .ff-sweep {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .ff-sweep::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    z-index: -1;
+    background: radial-gradient(circle at 30% 50%, rgba(167, 139, 250, 0.35), transparent 45%),
+      radial-gradient(circle at 70% 50%, rgba(122, 167, 255, 0.3), transparent 45%);
+    animation: ff-sweep 14s ease-in-out infinite alternate;
+  }
+
+  /* Small label above section titles */
+  .ff-eyebrow {
+    @apply font-mono text-[13px] uppercase tracking-wide text-lilac;
+  }
+}
+
+/* Scroll reveal where supported; elsewhere content is simply visible */
+@supports (animation-timeline: view()) {
+  .ff-reveal {
+    animation: ff-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@property --ff-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes ff-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes ff-dots { to { background-position: 280px 280px; } }
+@keyframes ff-drift-a {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(120px, 60px) scale(1.15); }
+  100% { transform: translate(40px, 140px) scale(0.95); }
+}
+@keyframes ff-drift-b {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-140px, -40px) scale(1.1); }
+  100% { transform: translate(-60px, 80px) scale(1); }
+}
+@keyframes ff-rise { to { opacity: 1; transform: none; } }
+@keyframes ff-shine {
+  0% { background-position: 100% 0; }
+  60%, 100% { background-position: 0 0; }
+}
+@keyframes ff-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes ff-spin { to { --ff-a: 360deg; } }
+@keyframes ff-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+@keyframes ff-blink { 50% { opacity: 0; } }
+@keyframes ff-marquee { to { transform: translateX(-50%); } }
+@keyframes ff-sweep { to { transform: translateX(18%) rotate(8deg); } }
+@keyframes ff-reveal {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ff-rise, .ff-out {
+    opacity: 1;
+    transform: none;
   }
 }

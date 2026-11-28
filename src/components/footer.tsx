@@ -2,8 +2,8 @@ import Link from "next/link";
 import FlowFoundryLogo from "@/components/FlowFoundryLogo";
 
 const navLinks = [
-  { label: "Explore", href: "/explore" },
-  { label: "Categories", href: "/explore" },
+  { label: "Library", href: "/explore" },
+  { label: "The Lab", href: "/lab" },
   { label: "Resources", href: "/resources" },
   { label: "Submit an idea", href: "/submit" },
   { label: "Newsletter", href: "/newsletter" },
@@ -12,27 +12,27 @@ const navLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-black/5 bg-foundry-white px-6 py-12 sm:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 text-center sm:items-start sm:text-left">
-        <div className="flex w-full flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" aria-label="FlowFoundry home">
-            <FlowFoundryLogo height={28} />
+    <footer className="border-t border-line-soft px-6 py-10 sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3">
+          <Link href="/" aria-label="FlowFoundry home" className="text-ink">
+            <FlowFoundryLogo height={26} />
           </Link>
-          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 sm:justify-end">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-sm text-forge-black/70 transition-colors hover:text-forge-black"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          <p className="text-sm text-ink-dim">
+            © {new Date().getFullYear()} FlowFoundry. Practical AI workflows, forged from real work.
+          </p>
         </div>
-        <p className="w-full text-sm text-muted-foreground">
-          © {new Date().getFullYear()} FlowFoundry. All rights reserved.
-        </p>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="py-2 text-sm text-ink-dim transition-colors hover:text-ink"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </footer>
   );
