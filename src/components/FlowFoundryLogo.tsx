@@ -49,7 +49,8 @@ export default function FlowFoundryLogo({
             fontWeight: 600,
             fontSize: height * 0.7,
             letterSpacing: "-0.01em",
-            color: "#111111",
+            color: "currentColor",
+            fontFamily: "var(--ff-display, \"Space Grotesk Variable\", sans-serif)",
           }}
         >
           Flow

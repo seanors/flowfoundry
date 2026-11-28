@@ -73,22 +73,23 @@ export function Newsletter({ showIntro = true }: NewsletterProps) {
     }
   }
 
+  // On the homepage the form sits on a light panel; elsewhere it sits on the dark page.
+  const light = showIntro;
+
   const signup = (
     <>
       {status === "success" ? (
         <p
-          className="mt-8 rounded-xl border border-black/8 bg-white px-6 py-8 text-base leading-relaxed text-forge-black"
+          className={`rounded-xl px-6 py-6 text-base leading-relaxed ${
+            light ? "bg-white/70 text-[#0C0B12]" : "mt-8 border border-line bg-surface text-ink"
+          }`}
           role="status"
           aria-live="polite"
         >
-          You&apos;re subscribed — thanks!
+          You&apos;re subscribed. Your first workflow arrives Monday.
         </p>
       ) : (
-        <form
-          onSubmit={handleSubmit}
-          className={`w-full max-w-md ${showIntro ? "mx-auto mt-8" : "mt-8"}`}
-          noValidate
-        >
+        <form onSubmit={handleSubmit} className={`w-full ${light ? "" : "mt-8 max-w-md"}`} noValidate>
           {/* Web3Forms honeypot — leave empty; hide from users */}
           <input
             type="checkbox"
@@ -99,7 +100,7 @@ export function Newsletter({ showIntro = true }: NewsletterProps) {
             aria-hidden="true"
           />
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start">
             <div className="min-w-0 flex-1 text-left">
               <label htmlFor={emailFieldId} className="sr-only">
                 Email address
@@ -111,17 +112,23 @@ export function Newsletter({ showIntro = true }: NewsletterProps) {
                 required
                 autoComplete="email"
                 inputMode="email"
-                placeholder="you@company.com"
+                placeholder="you@work.com"
                 disabled={status === "loading"}
                 aria-invalid={status === "error"}
                 aria-describedby={status === "error" ? errorId : undefined}
-                className="h-12 w-full rounded-lg border border-black/10 bg-white px-4 text-base text-forge-black placeholder:text-muted-foreground focus:border-forge-blue focus:outline-none focus:ring-2 focus:ring-forge-blue/20 disabled:cursor-not-allowed disabled:opacity-70"
+                className={`h-[52px] w-full rounded-xl border px-4 text-base focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-70 ${
+                  light
+                    ? "border-[#C9C6D6] bg-white text-[#0C0B12] placeholder:text-[#6B6880] focus:border-brand-violet focus:ring-brand-violet/25"
+                    : "border-line bg-surface text-ink placeholder:text-ink-dim focus:border-lilac focus:ring-lilac/25"
+                }`}
               />
             </div>
             <button
               type="submit"
               disabled={status === "loading"}
-              className="h-12 rounded-lg bg-brand-gradient px-8 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70 sm:shrink-0"
+              className={`h-[52px] rounded-xl px-6 text-base font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70 sm:shrink-0 ${
+                light ? "bg-[#0C0B12] text-[#F3F2F7]" : "bg-brand-violet text-white"
+              }`}
             >
               {status === "loading" ? "Subscribing…" : "Subscribe"}
             </button>
@@ -130,7 +137,7 @@ export function Newsletter({ showIntro = true }: NewsletterProps) {
           {status === "error" && (
             <p
               id={errorId}
-              className="mt-4 text-left text-sm text-automation-text"
+              className={`mt-3 text-left text-sm ${light ? "text-[#9A2A12]" : "text-automation-text"}`}
               role="alert"
             >
               {errorMessage}
@@ -146,16 +153,17 @@ export function Newsletter({ showIntro = true }: NewsletterProps) {
   }
 
   return (
-    <section id="newsletter" className="px-6 py-20 sm:px-8 sm:py-24">
-      <div className="mx-auto max-w-xl text-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-forge-black sm:text-3xl">
-          Get new workflows weekly
-        </h2>
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Practical AI workflows, tool recommendations, and step-by-step guides
-          delivered to your inbox every week.
-        </p>
-        {signup}
+    <section id="newsletter" className="scroll-mt-20 px-6 pb-20 sm:px-8 sm:pb-24">
+      <div className="ff-sweep ff-reveal mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8 rounded-3xl bg-[#F3F2F7] px-6 py-12 text-[#0C0B12] sm:px-10 sm:py-14">
+        <div className="min-w-0 flex-[1_1_380px]">
+          <h2 className="font-display text-[clamp(28px,3.5vw,40px)] font-bold tracking-[-0.02em]">
+            One workflow. Every Monday.
+          </h2>
+          <p className="mt-3 text-[17px] leading-relaxed text-[#45424F]">
+            The newest workflow, one Lab note and one tool worth trying. Five minutes to read.
+          </p>
+        </div>
+        <div className="min-w-0 flex-[1_1_380px]">{signup}</div>
       </div>
     </section>
   );

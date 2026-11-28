@@ -11,39 +11,46 @@ const config: Config = {
   theme: {
   	extend: {
   		colors: {
-  			'forge-black': '#111111',
-  			'foundry-white': '#FAFAFA',
-  			'forge-blue': '#2563EB',
-  			'flow-purple': '#7C3AED',
+  			// Dark theme: forge-black is now the primary ink (light) and foundry-white the page ground (dark).
+  			'forge-black': '#F3F2F7',
+  			'foundry-white': '#0C0B12',
+  			surface: { DEFAULT: '#15131F', raised: '#1C1928', deep: '#100E18' },
+  			line: { DEFAULT: '#2A2738', soft: '#221F30', strong: '#3A3354' },
+  			ink: { DEFAULT: '#F3F2F7', soft: '#DCD9E8', muted: '#B7B4C6', dim: '#9C99AF' },
+  			lilac: '#C4B5FD',
+  			signal: '#4ADE80',
+  			'forge-blue': '#7AA7FF',
+  			'flow-purple': '#A78BFA',
+  			'brand-violet': '#7C3AED',
 			'project-management': {
-				bg: '#EEEDFE',
-				text: '#3C3489',
-				dot: '#7C3AED',
+				bg: '#211A3A',
+				text: '#C4B5FD',
+				dot: '#A78BFA',
 			},
 			'knowledge-management': {
-				bg: '#E6F1FB',
-				text: '#0C447C',
-				dot: '#2563EB',
+				bg: '#13203A',
+				text: '#9DC3FF',
+				dot: '#7AA7FF',
 			},
 			productivity: {
-				bg: '#E1F5EE',
-				text: '#085041',
-				dot: '#0F6E56',
+				bg: '#0F2A22',
+				text: '#7EE2B8',
+				dot: '#34D399',
 			},
 			operations: {
-				bg: '#FAEEDA',
-				text: '#633806',
-				dot: '#BA7517',
+				bg: '#2B2213',
+				text: '#F5C27A',
+				dot: '#F5C27A',
 			},
 			automation: {
-				bg: '#FAECE7',
-				text: '#712B13',
-				dot: '#D85A30',
+				bg: '#2E1A12',
+				text: '#FDBA8C',
+				dot: '#FB923C',
 			},
 			'ai-agents': {
-				bg: '#FBEAF0',
-				text: '#72243E',
-				dot: '#D4537E',
+				bg: '#2E1520',
+				text: '#F2A0BD',
+				dot: '#F2A0BD',
 			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
@@ -96,6 +103,11 @@ const config: Config = {
   		backgroundImage: {
 			'brand-gradient':
 				'linear-gradient(135deg, #7C3AED 0%, #2563EB 100%)',
+		},
+		fontFamily: {
+			sans: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
+			display: ['"Space Grotesk Variable"', '"Space Grotesk"', 'system-ui', 'sans-serif'],
+			mono: ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
 		},
 		borderRadius: {
   			lg: 'var(--radius)',

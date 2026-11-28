@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { categories } from "@/data/categories";
+import { labCases } from "@/data/lab";
 import { workflows } from "@/data/workflows";
 
 const BASE_URL = "https://goflowfoundry.com";
@@ -16,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE_URL}/explore`,
       lastModified: new Date(),
       changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/lab`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     {
@@ -53,10 +60,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const workflowPages: MetadataRoute.Sitemap = workflows.map((workflow) => ({
     url: `${BASE_URL}/workflows/${workflow.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(`${workflow.publishedAt}T00:00:00Z`),
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
 
-  return [...staticPages, ...categoryPages, ...workflowPages];
+  const labPages: MetadataRoute.Sitemap = labCases.map((c) => ({
+    url: `${BASE_URL}/lab/${c.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...categoryPages, ...workflowPages, ...labPages];
 }

@@ -39,7 +39,7 @@ export function CategoryCard({
 
   return (
     <Link href={`/categories/${slug}`} className="group block h-full">
-      <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-black/8 bg-white p-6 transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-black/5">
+      <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-white/8 bg-surface p-6 transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-black/5">
         <span
           className={`absolute inset-x-0 top-0 h-1 ${accent.dotClass}`}
           aria-hidden="true"

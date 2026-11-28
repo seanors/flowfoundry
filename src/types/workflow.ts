@@ -8,6 +8,8 @@ export type Workflow = {
   id: string;
   title: string;
   slug: string;
+  /** ISO date (YYYY-MM-DD) the workflow was published; drives "New this week". */
+  publishedAt: string;
   description: string;
   category: string;
   difficulty: string;

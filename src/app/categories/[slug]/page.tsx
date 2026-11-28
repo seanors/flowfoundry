@@ -110,7 +110,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
               ))}
             </div>
           ) : (
-            <div className="mt-16 rounded-xl border border-dashed border-black/10 bg-white px-8 py-16 text-center">
+            <div className="mt-16 rounded-xl border border-dashed border-white/10 bg-surface px-8 py-16 text-center">
               <p className="text-lg font-medium text-forge-black">
                 No workflows in this category yet
               </p>
