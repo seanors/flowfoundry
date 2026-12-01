@@ -121,6 +121,32 @@ export const labCases: LabCase[] = [
       "The best way to learn a new AI tool is to build something small for your own life first.",
     ],
   },
+  {
+    slug: "meetings-wrapped",
+    number: "05",
+    kind: "Just for fun",
+    title: "Meetings Wrapped 2026",
+    status: "Live",
+    summary:
+      "A Spotify-style year in review of 840+ meetings, built from my own notes and calendar.",
+    problem:
+      "A year of back-to-back meetings is full of good stories, but nobody counts them, and anything you share has to stay clear of client names.",
+    approach:
+      "Claude read a year of meeting titles and times, found the patterns, and designed ten Wrapped-style cards I could review, trim and post.",
+    stack: ["Claude", "Calendar", "Meeting notes"],
+    howItWorks: [
+      "Pulled every meeting from my notes and calendar for the year: titles, dates and times only.",
+      "Claude counted the totals, the busiest day, the top words in titles, languages and countries mentioned.",
+      "I reviewed the stats and cut anything that pointed to a client, a colleague or a confidential project.",
+      "Claude designed ten 1080×1350 cards, one big number and one joke each, exported as a carousel.",
+    ],
+    lessons: [
+      "Stats first, design second. Reviewing the numbers before any card exists is what keeps it safe to post.",
+      "Approximate is fine, invented isn't. A \"~300 hours\" is honest. A made-up record isn't.",
+      "The funniest stats are rarely the biggest ones. Five meetings about scheduling meetings beat 840 meetings.",
+    ],
+    relatedWorkflow: "make-your-own-meetings-wrapped",
+  },
 ];
 
 export function getLabCase(slug: string): LabCase | undefined {
