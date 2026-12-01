@@ -3302,6 +3302,71 @@ README and install script:
       },
     ],
   },
+{
+    id: "64",
+    title: "Make Your Own Meetings Wrapped",
+    slug: "make-your-own-meetings-wrapped",
+    publishedAt: "2026-12-01",
+    description:
+      "Turn a year of calendar invites and meeting notes into a funny, shareable 'Wrapped' carousel: your busiest day, your top genre of meeting, your meeting persona. This workflow finds the patterns, keeps client and colleague names out, and builds post-ready cards in under an hour.",
+    category: "Productivity",
+    difficulty: "Beginner",
+    timeSaved: "Save a weekend of spreadsheet counting",
+    audience: [
+      "Anyone who lives in back-to-back meetings",
+      "Consultants and client-facing teams",
+      "People who want a year-end LinkedIn post that isn't a humblebrag",
+    ],
+    problem:
+      "Your calendar holds a whole year of stories: the 5 a.m. calls, the meeting about scheduling the meeting, the month that never ended. But counting it by hand is tedious, and anything you post has to stay clear of client names and confidential details.",
+    solution:
+      "Point an AI assistant at your calendar or meeting notes, let it find the stats that are actually in the data, review them for anything you'd rather keep private, then have it design a short carousel of bold, Wrapped-style cards with one big number and one joke each.",
+    steps: [
+      "Connect your calendar or notes app to your AI assistant, or export the year's meetings as a CSV and attach it. Titles, dates, times and attendee counts are enough.",
+      "Paste the prompt below and let it pull the stats. It shows you the numbers before it designs anything.",
+      "Review the stats and cut anything you don't want public: client names, deal names, internal project names, or a story that isn't only yours to tell.",
+      "Ask it to build the cards. 1080×1350 works as a carousel on LinkedIn and Instagram.",
+      "Export the cards as images or a PDF, post them as a carousel, and put any links in the first comment.",
+    ],
+    prompt: `You are making my "Meetings Wrapped": a funny, shareable year-in-review of my meetings, like Spotify Wrapped.
+
+1. GATHER
+Use my calendar and/or meeting notes for this year (connect them, or I'll paste or attach an export). Use meeting titles, dates, start and end times and attendee counts only. Do not use recordings or transcripts.
+
+2. FIND THE STATS (only ones the data actually supports)
+- Total meetings and estimated hours
+- Busiest day, busiest month, earliest start, latest start
+- My "top genre": the words that show up most in titles
+- Shortest and longest meetings, and what they were about
+- Meetings about scheduling other meetings
+- Languages and countries that appear in titles
+- Any big moment in the year (a new job, a launch, a move)
+- A funny "meeting persona" that sums me up
+
+3. KEEP IT SAFE TO POST
+- No client, company or colleague names. Describe things generically.
+- Nothing confidential: no deal names, fees or internal project names.
+- Mark estimates with "~" and never invent a number.
+- Make the jokes about me and my calendar, never about other people.
+
+4. MAKE IT
+Build 8 to 10 cards at 1080×1350 (LinkedIn and Instagram carousel size). Use bold colors, one huge number per card and a one-line joke. Card 1 is a cover and the last card is the persona. Add a footnote saying the data comes from my own calendar and notes.
+
+Show me the stats first so I can cut anything I don't want public, then build the cards.`,
+    tools: ["Claude", "ChatGPT", "Copilot"],
+    resources: [
+      {
+        title: "Export your Google Calendar",
+        type: "Guide",
+        url: "https://support.google.com/calendar/answer/37111",
+      },
+      {
+        title: "Claude, for connecting your calendar and building the cards",
+        type: "Tool",
+        url: "https://claude.ai",
+      },
+    ],
+  },
 ];
 
 /** Workflows sorted newest first (ties keep library order). */
