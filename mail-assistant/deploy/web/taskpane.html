@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://appsforoffice.microsoft.com; connect-src 'self' https://appsforoffice.microsoft.com https://graph.microsoft.com https://login.microsoftonline.com ws://localhost:* wss://localhost:*; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src https://login.microsoftonline.com"
+    />
+    <title>Inbox Flow</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script type="module" crossorigin src="/assets/taskpane-BIS-UhRw.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/taskpane-rRFMzeVp.css">
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">Inbox Flow <span id="mode" class="badge"></span></div>
+      <div class="top-actions">
+        <button id="btn-refresh" class="icon" title="Refresh (g)" aria-label="Refresh">⟳</button>
+        <button id="btn-settings" class="icon" title="Settings" aria-label="Settings">⚙</button>
+        <button id="btn-help" class="icon" title="Shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" role="alert" hidden>
+      <span id="banner-text"></span>
+      <button id="banner-retry">Retry</button>
+    </div>
+
+    <section id="current" class="card" hidden aria-labelledby="current-title">
+      <div id="current-title" class="card-title">This email</div>
+      <div id="current-subject" class="current-subject"></div>
+      <div class="row-actions">
+        <button data-copilot="summarize">Summarize</button>
+        <button data-copilot="actions">Action items</button>
+        <button data-copilot="dashboard">Dashboard row</button>
+      </div>
+      <p class="hint">Track an incoming ask: flag it. Chase something you sent: move it to Waiting for Reply. Anything else: Dashboard row, then reply "sync" in Copilot.</p>
+      <div class="reply-row">
+        <select id="tone" aria-label="Reply tone"></select>
+        <input id="intent" placeholder="What do you want to say? (optional)" />
+        <button data-copilot="reply" class="primary">Draft reply</button>
+      </div>
+      <details id="local-actions">
+        <summary>Quick action items (offline)</summary>
+        <ul id="action-list"></ul>
+      </details>
+    </section>
+
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Inboxes"></nav>
+    <main id="list" class="list" role="listbox" aria-label="Messages" tabindex="0"></main>
+
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog id="help-dialog">
+      <h3>Keyboard shortcuts</h3>
+      <table id="help-table"></table>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <dialog id="settings-dialog">
+      <form id="settings-form" method="dialog">
+        <h3>Settings</h3>
+        <label>VIP senders <small>(comma-separated; use @domain for whole domains)</small>
+          <textarea name="vipSenders" rows="3"></textarea>
+        </label>
+        <label>Internal domains <small>(comma-separated)</small>
+          <input name="internalDomains" />
+        </label>
+        <label>No-AI clients <small>(engagement terms restrict AI; addresses or @domains)</small>
+          <textarea name="aiRestricted" rows="2"></textarea>
+        </label>
+        <label>Nudge me after (days without reply)
+          <input name="waitDays" type="number" min="1" max="30" />
+        </label>
+        <div class="row-actions">
+          <button value="cancel" formnovalidate>Cancel</button>
+          <button value="save" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+  </body>
+</html>
