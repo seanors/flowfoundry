@@ -1,8 +1,8 @@
 import { extractActionItems } from "../core/actionItems";
-import { aiRestrictionFor, exclusionClause } from "../core/aiPolicy";
+import { aiRestrictionFor } from "../core/aiPolicy";
 import {
   actionItemsPrompt,
-  dailyBriefPrompt,
+  dashboardRowPrompt,
   draftReplyPrompt,
   followUpPrompt,
   summarizePrompt,
@@ -380,6 +380,9 @@ async function run(cmd: Command) {
     case "actions":
       if (aiBlockedForSelection()) return;
       return toCopilot(actionItemsPrompt(subjectForPrompt()));
+    case "dashboard":
+      if (aiBlockedForSelection()) return;
+      return toCopilot(dashboardRowPrompt(subjectForPrompt()));
     case "reply":
       if (aiBlockedForSelection()) return;
       return toCopilot(
@@ -438,7 +441,6 @@ function wireStatic() {
   $("#btn-refresh").onclick = () => run("refresh");
   $("#btn-help").onclick = () => run("help");
   $("#btn-settings").onclick = openSettings;
-  $("#btn-brief").onclick = () => toCopilot(dailyBriefPrompt() + exclusionClause(state.settings.aiRestricted));
   document.querySelectorAll<HTMLButtonElement>("[data-copilot]").forEach((b) => {
     b.onclick = () => run(b.dataset.copilot as Command);
   });

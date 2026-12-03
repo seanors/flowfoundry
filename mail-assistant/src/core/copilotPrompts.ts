@@ -58,12 +58,16 @@ export function followUpPrompt(subject: string, recipients: string, daysWaiting:
   ].join("\n");
 }
 
-export function dailyBriefPrompt(): string {
+/**
+ * Hands the open email to Copilot as a proposed My Work Dashboard row. Copilot only
+ * writes to the list after the user replies "sync" (same rules as the scheduled prompt).
+ */
+export function dashboardRowPrompt(subject: string): string {
   return [
-    "Give me my inbox brief for today:",
-    "1. Emails that need a reply from me today (sender, subject, the ask).",
-    "2. Emails I sent that are still waiting on a reply for 2+ days.",
-    "3. Deadlines mentioned in emails for the next 7 days.",
-    "4. Everything else in one line.",
+    `From the email thread "${subject}", propose rows for my Microsoft List "My Work Dashboard".`,
+    "One numbered row per open item: my actions, commitments I made, things I'm waiting on, and risks.",
+    "Columns: Title | Client | Type (Action, Commitment, Chase or Risk) | Priority (High, Medium or Low) | Next move | Who / waiting on | Source (link to this email) | Due date (only if stated).",
+    "If an item on the list already covers this workstream, propose updating its Next move instead of adding a row.",
+    "Do not edit the list until I reply \"sync\". When I do: Status = Open, Last activity = today; never change Reply Status, EmailID, Conversation ID, follow-up fields or Do today; never delete.",
   ].join("\n");
 }

@@ -32,7 +32,9 @@
       <div class="row-actions">
         <button data-copilot="summarize">Summarize</button>
         <button data-copilot="actions">Action items</button>
+        <button data-copilot="dashboard">Dashboard row</button>
       </div>
+      <p class="hint">Track an incoming ask: flag it. Chase something you sent: move it to Waiting for Reply. Anything else: Dashboard row, then reply "sync" in Copilot.</p>
       <div class="reply-row">
         <select id="tone" aria-label="Reply tone"></select>
         <input id="intent" placeholder="What do you want to say? (optional)" />
@@ -47,9 +49,6 @@
     <nav id="tabs" class="tabs" role="tablist" aria-label="Inboxes"></nav>
     <main id="list" class="list" role="listbox" aria-label="Messages" tabindex="0"></main>
 
-    <footer class="bottom">
-      <button id="btn-brief" class="primary">Daily brief in Copilot</button>
-    </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

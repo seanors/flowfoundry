@@ -9,6 +9,7 @@ export type Command =
   | "summarize"
   | "reply"
   | "actions"
+  | "dashboard"
   | "followups"
   | "refresh"
   | "help"
@@ -25,6 +26,7 @@ export const SHORTCUTS: { keys: string; command: Command; label: string }[] = [
   { keys: "s", command: "summarize", label: "Copilot: summarize" },
   { keys: "r", command: "reply", label: "Copilot: draft reply" },
   { keys: "a", command: "actions", label: "Copilot: action items" },
+  { keys: "d", command: "dashboard", label: "Copilot: Dashboard row (then reply \"sync\")" },
   { keys: "w", command: "followups", label: "Waiting for reply" },
   { keys: "g", command: "refresh", label: "Refresh" },
   { keys: "?", command: "help", label: "Show shortcuts" },

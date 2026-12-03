@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { extractActionItems } from "../src/core/actionItems";
-import { draftReplyPrompt, summarizePrompt } from "../src/core/copilotPrompts";
+import { dashboardRowPrompt, draftReplyPrompt, summarizePrompt } from "../src/core/copilotPrompts";
 import { findAwaitingReplies, nudgeBody } from "../src/core/followups";
 import { commandForKey, tomorrowMorning } from "../src/core/shortcuts";
 import { isVip, triage } from "../src/core/triage";
@@ -118,6 +118,14 @@ describe("action items", () => {
 });
 
 describe("prompts & shortcuts", () => {
+  it("dashboard row prompt waits for sync and protects flow-owned fields", () => {
+    const p = dashboardRowPrompt("Q4 filing");
+    expect(p).toContain('"Q4 filing"');
+    expect(p).toContain('reply "sync"');
+    expect(p).toContain("never change Reply Status");
+    expect(commandForKey({ key: "d", ctrlKey: false, metaKey: false, altKey: false })).toBe("dashboard");
+  });
+
   it("never embeds message bodies, only subjects", () => {
     expect(summarizePrompt("Budget")).toContain('"Budget"');
     expect(draftReplyPrompt("Budget", "decline")).toMatch(/Decline politely/);
