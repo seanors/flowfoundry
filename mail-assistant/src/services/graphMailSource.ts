@@ -1,6 +1,7 @@
 import type { Address, InboundRef, MailSummary, SentMail } from "../core/types";
 import { getAccessToken } from "./auth";
 import { GRAPH_SCOPES } from "./config";
+import { collectPages, HttpError, isRetryable, MAX_RETRIES, retryDelayMs, type Page } from "../core/resilience";
 import type { MailSource } from "./mailSource";
 
 const GRAPH = "https://graph.microsoft.com/v1.0";
@@ -42,19 +43,28 @@ const addr = (r?: GraphRecipient): Address => ({
 });
 
 async function graph<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = await getAccessToken(GRAPH_SCOPES);
-  const res = await fetch(path.startsWith("http") ? path : `${GRAPH}${path}`, {
-    ...init,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      Prefer: 'outlook.body-content-type="text"',
-      ...(init.headers ?? {}),
-    },
-  });
-  if (!res.ok) throw new Error(`Graph ${res.status}: ${await res.text()}`);
-  return (res.status === 204 ? undefined : await res.json()) as T;
+  const url = path.startsWith("http") ? path : `${GRAPH}${path}`;
+  for (let attempt = 0; ; attempt++) {
+    const token = await getAccessToken(GRAPH_SCOPES);
+    const res = await fetch(url, {
+      ...init,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        Prefer: 'outlook.body-content-type="text"',
+        ...(init.headers ?? {}),
+      },
+    });
+    if (res.ok) return (res.status === 204 ? undefined : await res.json()) as T;
+    if (isRetryable(res.status) && attempt < MAX_RETRIES) {
+      await new Promise((r) => setTimeout(r, retryDelayMs(res.headers.get("Retry-After"), attempt)));
+      continue;
+    }
+    throw new HttpError(res.status, await res.text());
+  }
 }
+
+const all = <T>(first: string, max: number) => collectPages<T>(first, max, (u) => graph<Page<T>>(u));
 
 function toSummary(m: GraphMessage): MailSummary {
   return {
@@ -90,19 +100,21 @@ export class GraphMailSource implements MailSource {
     return this.cachedMe;
   }
 
-  async inbox(top = 75): Promise<MailSummary[]> {
-    const r = await graph<{ value: GraphMessage[] }>(
-      `/me/mailFolders/inbox/messages?$top=${top}&$orderby=receivedDateTime desc&$select=${LIST_FIELDS}`,
+  async inbox(max = 300): Promise<MailSummary[]> {
+    const r = await all<GraphMessage>(
+      `/me/mailFolders/inbox/messages?$top=50&$orderby=receivedDateTime desc&$select=${LIST_FIELDS}`,
+      max,
     );
-    return r.value.map(toSummary);
+    return r.map(toSummary);
   }
 
   async sentSince(sinceIso: string): Promise<SentMail[]> {
-    const r = await graph<{ value: GraphMessage[] }>(
-      `/me/mailFolders/sentitems/messages?$top=200&$filter=sentDateTime ge ${sinceIso}` +
+    const r = await all<GraphMessage>(
+      `/me/mailFolders/sentitems/messages?$top=100&$filter=sentDateTime ge ${sinceIso}` +
         `&$orderby=sentDateTime desc&$select=id,conversationId,subject,toRecipients,sentDateTime`,
+      1000,
     );
-    return r.value.map((m) => ({
+    return r.map((m) => ({
       id: m.id,
       conversationId: m.conversationId,
       subject: m.subject ?? "(no subject)",
@@ -113,21 +125,31 @@ export class GraphMailSource implements MailSource {
 
   async inboundSince(sinceIso: string): Promise<InboundRef[]> {
     // Searches all folders (replies may have been filed by rules).
-    const r = await graph<{ value: GraphMessage[] }>(
-      `/me/messages?$top=500&$filter=receivedDateTime ge ${sinceIso}&$select=conversationId,from,receivedDateTime`,
+    const r = await all<GraphMessage>(
+      `/me/messages?$top=250&$filter=receivedDateTime ge ${sinceIso}&$select=conversationId,from,receivedDateTime`,
+      2500,
     );
-    return r.value.map((m) => ({
+    return r.map((m) => ({
       conversationId: m.conversationId,
       from: addr(m.from),
       receivedDateTime: String(m.receivedDateTime),
     }));
   }
 
-  async archive(id: string): Promise<void> {
-    await graph(`/me/messages/${encodeURIComponent(id)}/move`, {
+  private async move(id: string, destinationId: string): Promise<string> {
+    const moved = await graph<{ id: string }>(`/me/messages/${encodeURIComponent(id)}/move`, {
       method: "POST",
-      body: JSON.stringify({ destinationId: "archive" }),
+      body: JSON.stringify({ destinationId }),
     });
+    return moved.id; // Exchange assigns a new id when a message changes folder
+  }
+
+  archive(id: string): Promise<string> {
+    return this.move(id, "archive");
+  }
+
+  async restore(id: string): Promise<void> {
+    await this.move(id, "inbox");
   }
 
   private async snoozeFolder(): Promise<string> {
@@ -146,32 +168,27 @@ export class GraphMailSource implements MailSource {
     return this.snoozeFolderId;
   }
 
-  async snooze(id: string, until: Date): Promise<void> {
+  async snooze(id: string, until: Date): Promise<string> {
     const folder = await this.snoozeFolder();
     await graph(`/me/messages/${encodeURIComponent(id)}`, {
       method: "PATCH",
       body: JSON.stringify({ singleValueExtendedProperties: [{ id: SNOOZE_PROP, value: until.toISOString() }] }),
     });
-    await graph(`/me/messages/${encodeURIComponent(id)}/move`, {
-      method: "POST",
-      body: JSON.stringify({ destinationId: folder }),
-    });
+    return this.move(id, folder);
   }
 
   async unsnoozeDue(now = new Date()): Promise<number> {
     const folder = await this.snoozeFolder();
-    const r = await graph<{ value: (GraphMessage & { singleValueExtendedProperties?: { value: string }[] })[] }>(
+    const r = await all<GraphMessage & { singleValueExtendedProperties?: { value: string }[] }>(
       `/me/mailFolders/${folder}/messages?$top=100&$select=id` +
         `&$expand=singleValueExtendedProperties($filter=id eq '${SNOOZE_PROP}')`,
+      1000,
     );
     let moved = 0;
-    for (const m of r.value) {
+    for (const m of r) {
       const until = m.singleValueExtendedProperties?.[0]?.value;
       if (!until || Date.parse(until) <= now.getTime()) {
-        await graph(`/me/messages/${encodeURIComponent(m.id)}/move`, {
-          method: "POST",
-          body: JSON.stringify({ destinationId: "inbox" }),
-        });
+        await this.move(m.id, "inbox");
         moved++;
       }
     }

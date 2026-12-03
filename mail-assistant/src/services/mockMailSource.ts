@@ -112,6 +112,7 @@ const SENT: SentMail[] = [
 export class MockMailSource implements MailSource {
   readonly kind = "mock" as const;
   private items = INBOX.map((m) => ({ ...m }));
+  private parked = new Map<string, MailSummary>();
 
   async me() {
     return ME;
@@ -125,11 +126,22 @@ export class MockMailSource implements MailSource {
   async inboundSince(): Promise<InboundRef[]> {
     return INBOX.map((m) => ({ conversationId: m.conversationId, from: m.from, receivedDateTime: m.receivedDateTime }));
   }
+  private park(id: string): string {
+    const m = this.items.find((x) => x.id === id);
+    if (m) this.parked.set(id, m);
+    this.items = this.items.filter((x) => x.id !== id);
+    return id;
+  }
   async archive(id: string) {
-    this.items = this.items.filter((m) => m.id !== id);
+    return this.park(id);
   }
   async snooze(id: string) {
-    this.items = this.items.filter((m) => m.id !== id);
+    return this.park(id);
+  }
+  async restore(id: string) {
+    const m = this.parked.get(id);
+    if (m) this.items.push(m);
+    this.parked.delete(id);
   }
   async unsnoozeDue() {
     return 0;

@@ -10,6 +10,7 @@ import {
   type Tone,
 } from "../core/copilotPrompts";
 import { findAwaitingReplies, nudgeBody } from "../core/followups";
+import { friendlyError } from "../core/resilience";
 import { commandForKey, isTypingTarget, SHORTCUTS, tomorrowMorning, type Command } from "../core/shortcuts";
 import { triageAll } from "../core/triage";
 import { BUCKETS, type Bucket, type FollowUp, type MailSummary, type TriageResult } from "../core/types";
@@ -20,9 +21,14 @@ import { MockMailSource } from "../services/mockMailSource";
 import { composeMessage, copyText, currentItem, inOutlook, onItemChanged, openMessage } from "../services/officeHost";
 
 type View = Bucket | "waiting";
+/** graph: full app · demo: browser with fictional data · lite: inside Outlook before Graph access is approved */
+type Mode = "graph" | "demo" | "lite";
 
 const state = {
+  mode: "demo" as Mode,
   source: null as unknown as MailSource,
+  undo: null as null | { id: string; label: string },
+  loading: false,
   settings: loadSettings(),
   me: { name: "", address: "" },
   mails: [] as MailSummary[],
@@ -77,7 +83,16 @@ function relTime(iso: string): string {
 
 // ---------- data ----------
 
+function showBanner(msg: string | null) {
+  const b = $("#banner");
+  b.hidden = !msg;
+  $("#banner-text").textContent = msg ?? "";
+}
+
 async function refresh() {
+  if (state.mode === "lite" || state.loading) return;
+  state.loading = true;
+  if (!state.mails.length) $("#list").replaceChildren(el("div", { className: "empty" }, "Loading your inbox…"));
   try {
     if (state.source.kind === "graph") {
       const moved = await state.source.unsnoozeDue();
@@ -92,10 +107,13 @@ async function refresh() {
     state.mails = mails;
     state.triage = triageAll(mails, { me: state.me.address, ...state.settings });
     state.followUps = findAwaitingReplies(sent, inbound, { me: state.me.address, waitDays: state.settings.waitDays });
+    showBanner(null);
     render();
   } catch (err) {
     console.error(err);
-    toast(`Couldn't load mail: ${(err as Error).message}`);
+    showBanner(`Couldn't load mail. ${friendlyError(err)}`);
+  } finally {
+    state.loading = false;
   }
 }
 
@@ -127,6 +145,8 @@ function renderTabs() {
       {
         role: "tab",
         "aria-selected": String(state.view === id),
+        "aria-controls": "list",
+        tabIndex: state.view === id ? 0 : -1,
         title: `${label} (${key})`,
         onclick: () => setView(id),
       },
@@ -155,9 +175,11 @@ function renderList() {
       const row = el(
         "div",
         {
+          id: `row-${i}`,
           className: `row${m.isRead ? " read" : ""}`,
           role: "option",
           tabIndex: -1,
+          "aria-label": `${m.isRead ? "" : "Unread. "}${m.flagged ? "Flagged. " : ""}From ${m.from.name || m.from.address}. ${m.subject}. ${relTime(m.receivedDateTime)} ago`,
           "aria-selected": String(i === state.selected),
           onclick: () => select(i),
           ondblclick: () => openMessage(m.id),
@@ -179,6 +201,7 @@ function renderList() {
       return row;
     }),
   );
+  list.setAttribute("aria-activedescendant", `row-${state.selected}`);
   list.children[state.selected]?.scrollIntoView({ block: "nearest" });
 }
 
@@ -290,8 +313,43 @@ async function mutate(action: () => Promise<void>, msg: string) {
     toast(msg);
     await refresh();
   } catch (err) {
-    toast(`Failed: ${(err as Error).message}`);
+    toast(`Failed: ${friendlyError(err)}`);
   }
+}
+
+/** Superhuman-style: remove the row instantly, do the work in the background, roll back on failure. */
+async function moveOut(m: MailSummary, action: (id: string) => Promise<string>, label: string) {
+  const index = state.mails.indexOf(m);
+  state.mails.splice(index, 1);
+  render();
+  toast(`${label}. Press z to undo.`);
+  try {
+    const newId = await action(m.id);
+    state.undo = { id: newId, label };
+  } catch (err) {
+    state.mails.splice(index, 0, m);
+    render();
+    toast(`Couldn't complete that: ${friendlyError(err)}`);
+  }
+}
+
+async function undo() {
+  const u = state.undo;
+  if (!u) return toast("Nothing to undo.");
+  state.undo = null;
+  try {
+    await state.source.restore(u.id);
+    toast(`${u.label}: undone.`);
+    await refresh();
+  } catch (err) {
+    toast(`Couldn't undo: ${friendlyError(err)}`);
+  }
+}
+
+function needsInbox(): boolean {
+  if (state.mode !== "lite") return false;
+  toast("Inbox actions turn on once mailbox access is approved. Copilot actions work now.");
+  return true;
 }
 
 async function run(cmd: Command) {
@@ -305,10 +363,16 @@ async function run(cmd: Command) {
     case "open":
       return m && openMessage(m.id);
     case "archive":
-      return m && mutate(() => state.source.archive(m.id), "Archived.");
+      if (needsInbox()) return;
+      return m && moveOut(m, (id) => state.source.archive(id), "Archived");
     case "snooze":
-      return m && mutate(() => state.source.snooze(m.id, tomorrowMorning()), "Snoozed until tomorrow 8:00.");
+      if (needsInbox()) return;
+      return m && moveOut(m, (id) => state.source.snooze(id, tomorrowMorning()), "Snoozed until tomorrow 8:00");
+    case "undo":
+      if (needsInbox()) return;
+      return undo();
     case "flag":
+      if (needsInbox()) return;
       return m && mutate(() => state.source.setFlag(m.id, !m.flagged), m.flagged ? "Unflagged." : "Flagged.");
     case "summarize":
       if (aiBlockedForSelection()) return;
@@ -322,13 +386,14 @@ async function run(cmd: Command) {
         draftReplyPrompt(subjectForPrompt(), $<HTMLSelectElement>("#tone").value as Tone, $<HTMLInputElement>("#intent").value),
       );
     case "followups":
+      if (needsInbox()) return;
       return setView("waiting");
     case "refresh":
       return refresh();
     case "help":
       return $<HTMLDialogElement>("#help-dialog").showModal();
     default:
-      if (cmd.startsWith("bucket:")) setView(BUCKETS[Number(cmd.slice(7))].id);
+      if (cmd.startsWith("bucket:") && !needsInbox()) setView(BUCKETS[Number(cmd.slice(7))].id);
   }
 }
 
@@ -389,18 +454,37 @@ function wireStatic() {
 
 async function boot() {
   const outlook = inOutlook();
-  state.source = outlook && ENTRA_CLIENT_ID ? new GraphMailSource() : new MockMailSource();
-  $("#mode").textContent = state.source.kind === "graph" ? "Connected" : "Demo data";
+  // Never show fictional mail inside a real mailbox: without Graph access, Outlook gets "lite" mode.
+  state.mode = outlook ? (ENTRA_CLIENT_ID ? "graph" : "lite") : "demo";
+  state.source = state.mode === "graph" ? new GraphMailSource() : new MockMailSource();
+  $("#mode").textContent = { graph: "Connected", demo: "Demo data", lite: "Current email" }[state.mode];
   wireStatic();
+  $("#banner-retry").onclick = () => void startInbox();
+
+  if (state.mode === "lite") {
+    $("#tabs").hidden = true;
+    $("#list").replaceChildren(
+      el(
+        "div",
+        { className: "empty" },
+        "Copilot actions work on the open email. Inbox triage, snooze and follow-ups turn on once mailbox access is approved.",
+      ),
+    );
+  } else {
+    await startInbox();
+  }
+  await renderCurrent();
+  onItemChanged(() => void renderCurrent());
+}
+
+async function startInbox() {
   try {
     state.me = await state.source.me();
   } catch (err) {
-    toast(`Sign-in failed: ${(err as Error).message}`);
+    showBanner(`Sign-in failed. ${friendlyError(err)}`);
     return;
   }
   await refresh();
-  await renderCurrent();
-  onItemChanged(() => void renderCurrent());
 }
 
 if (typeof Office !== "undefined") Office.onReady(() => void boot());

@@ -82,3 +82,8 @@ dialog input, dialog textarea { padding: 4px 6px; border: 1px solid var(--line);
 dialog small { color: var(--muted); }
 #help-table td { padding: 2px 8px 2px 0; }
 #help-table kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-family: inherit; }
+
+.banner { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin: 8px 12px 0; padding: 8px 10px; border-radius: 6px; background: #fde7e9; color: #8a0b16; font-size: 12px; }
+@media (prefers-color-scheme: dark) { .banner { background: #442726; color: #f1bbbc; } }
+.list:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

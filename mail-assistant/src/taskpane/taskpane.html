@@ -21,8 +21,13 @@
       </div>
     </header>
 
-    <section id="current" class="card" hidden>
-      <div class="card-title">This email</div>
+    <div id="banner" class="banner" role="alert" hidden>
+      <span id="banner-text"></span>
+      <button id="banner-retry">Retry</button>
+    </div>
+
+    <section id="current" class="card" hidden aria-labelledby="current-title">
+      <div id="current-title" class="card-title">This email</div>
       <div id="current-subject" class="current-subject"></div>
       <div class="row-actions">
         <button data-copilot="summarize">Summarize</button>
@@ -39,8 +44,8 @@
       </details>
     </section>
 
-    <nav id="tabs" class="tabs" role="tablist"></nav>
-    <main id="list" class="list" role="listbox" aria-label="Messages"></main>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Inboxes"></nav>
+    <main id="list" class="list" role="listbox" aria-label="Messages" tabindex="0"></main>
 
     <footer class="bottom">
       <button id="btn-brief" class="primary">Daily brief in Copilot</button>

@@ -15,7 +15,9 @@ npm test          # unit tests for triage, follow-ups, action items, shortcuts
 npm run dev       # http://localhost:3000/taskpane.html (or https after `npm run certs`)
 ```
 
-Without Outlook or an Entra client ID, the pane runs on fictional demo data. Try `j`/`k`, `e`, `h`, `w`, `1`–`5`, `?`.
+Outside Outlook the pane runs on fictional demo data. Try `j`/`k`, `e` (archive), `z` (undo), `h`, `w`, `1`–`5`, `?`.
+
+Inside Outlook **without** an Entra client ID it runs in **lite mode**: Copilot actions on the open email only, with no mailbox access and never any demo data.
 
 ## Run inside Outlook (after IT approval)
 

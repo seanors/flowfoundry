@@ -54,19 +54,26 @@
 
 ## 4. Time-boxed plan
 
-**Rules until approved:** no sideloading, no client email, no dev tooling installed on the work laptop without a software request. Build and demo on synthetic data elsewhere.
+**Approval status (Dec 3, 2026):** the firm's AI team confirmed the Copilot agent is a personal-productivity agent using broadly available connectors, so no further AI review is needed. The add-in's own Graph access (app registration, `Mail.ReadWrite`, hosting) is a separate IT question. Confirm it before closing the architecture review.
 
-| Box | Duration | Outcome | Exit criteria |
+The rollout is phased so each step needs only the approval it actually requires:
+
+| Phase | What runs | Needs | Status |
 |---|---|---|---|
-| **0. Access check** ✅ | done | Approval path identified | Firm policy and contacts found |
-| **1. Demo** ✅ | done | Runs in a browser with synthetic data | `npm run dev`, tests green |
-| **2. Submit** | 1 day | AI agent intake + one consolidated IT service request (M365/Outlook, Entra, hosting, InfoSec) + note to AI governance | Ticket and intake reference numbers |
-| **3. Engagement check** | parallel, 2–3 days | MSA/SOW reviewed for active clients; "No-AI clients" list populated | List ready before any client email |
-| **4. Approval** | 2–4 weeks (IT-dependent) | Risk tier, app registration and consent, hosting origin, deployment route | Written approvals; client ID issued |
-| **5. Pilot (you)** | 1 week | Deployed to you only via the approved route | 5 days of daily use; tune triage weights and VIPs |
-| **6. Harden** | 1 week | Paging > 75 msgs, error handling, accessibility pass, any IT findings fixed | No P1 bugs; IT conditions met |
-| **7. Copilot actions (v2)** | 2 weeks | Agent calls add-in actions, no clipboard step | Re-submitted as a material change |
-| **8. Team pilot** | 2 weeks | 5–10 colleagues | Agent Registry approval; feedback survey |
+| **A. Copilot agent** | Inbox Flow agent in Copilot (triage brief, summaries, drafts, follow-ups) | Nothing more: cleared | **Ready now** |
+| **B. Add-in, lite mode** | Pane on the open email: Copilot prompts, offline action items, No-AI clients check. No Graph, no app registration | Add-in deployment only (`MailboxItem.Read.User`) | Built |
+| **C. Add-in, full** | Split inbox, snooze, undo, Waiting list, nudges | App registration + `Mail.ReadWrite` + hosting | Built; awaiting IT |
+
+| Box | Duration | Outcome | Status |
+|---|---|---|---|
+| 0. Access check | — | Approval path identified | ✅ |
+| 1. Demo | — | Browser demo, synthetic data | ✅ |
+| 2. Submit | — | AI intake, architecture review, AI-team email | ✅ |
+| 3. Hardening | 1 week | Paging up to 300 inbox / 1,000 sent, throttling retry, plain-language errors, instant archive/snooze with undo (`z`), lite mode, screen-reader labels | ✅ |
+| 4. Phase A | 1 day | Agent live in Copilot; 5 days of daily use | Next |
+| 5. Phase B/C decision | IT-dependent | Confirm whether the add-in's Graph access needs review | Next |
+| 6. Pilot add-in | 1 week | Deployed to me only | Pending |
+| 7. Copilot actions (v2) | 2 weeks | Agent calls add-in actions directly | Pending |
 
 ## 5. Backlog (post-v1)
 

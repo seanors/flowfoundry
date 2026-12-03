@@ -3,6 +3,7 @@ export type Command =
   | "prev"
   | "open"
   | "archive"
+  | "undo"
   | "snooze"
   | "flag"
   | "summarize"
@@ -19,6 +20,7 @@ export const SHORTCUTS: { keys: string; command: Command; label: string }[] = [
   { keys: "Enter", command: "open", label: "Open email" },
   { keys: "e", command: "archive", label: "Archive (done)" },
   { keys: "h", command: "snooze", label: "Snooze until tomorrow 8am" },
+  { keys: "z", command: "undo", label: "Undo last archive/snooze" },
   { keys: "f", command: "flag", label: "Flag / unflag" },
   { keys: "s", command: "summarize", label: "Copilot: summarize" },
   { keys: "r", command: "reply", label: "Copilot: draft reply" },
