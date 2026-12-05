@@ -3367,6 +3367,73 @@ Show me the stats first so I can cut anything I don't want public, then build th
       },
     ],
   },
+{
+    id: "65",
+    title: "Build Next Year's Deadline Calendar from Every Team's Lists",
+    slug: "build-next-years-deadline-calendar-from-every-teams-lists",
+    publishedAt: "2026-12-07",
+    description:
+      "Merge the deadline lists each country or team sends you into one calendar for next year, with an internal due date ahead of every external one, a named owner, and holiday clashes flagged. AI does the merging and checking; the dates themselves come only from your sources.",
+    category: "Project Management",
+    difficulty: "Intermediate",
+    timeSaved: "Save 3-5 hours each planning cycle",
+    audience: [
+      "Program and operations leads coordinating several countries or teams",
+      "Compliance, reporting and finance coordinators",
+      "Anyone who owns a recurring calendar of filings, reports or renewals",
+    ],
+    problem:
+      "In December, every team sends its deadlines for next year in a different shape: one spreadsheet, one email, one PDF, one 'same as last year'. Dates are written three ways, some have no owner, and nobody notices that a submission is due the day after a public holiday until the week it happens. Rebuilding the master calendar by hand takes days and still misses things.",
+    solution:
+      "Collect every list as-is, then have AI normalise them into one table: deadline, team or country, what is due, source, owner, external due date and an internal due date set a fixed number of working days earlier. AI flags what it can't confirm—missing owners, unclear dates, clashes with public holidays or year-end close—instead of filling the gaps. You review the flags, then import the clean table into your calendar or tracker.",
+    steps: [
+      "Ask each team for next year's deadlines in whatever form they have, plus the source for each date (a rule, a letter, last year's calendar).",
+      "Agree your buffer rule before you start, for example the internal due date is 5 working days before the external one, 10 for anything that needs sign-off.",
+      "Paste the lists, one block per team, into the prompt below. Ask for one combined table and a separate list of everything it couldn't confirm.",
+      "Check public holidays for each country in the busiest months (a free holiday calendar is linked below) and move internal dates where they collide.",
+      "Send each team only their rows and ask them to confirm dates and owners by a fixed date. Treat silence as 'not confirmed', not 'fine'.",
+      "Import the confirmed table into your shared calendar or tracker, and keep the source column so next December starts from this list, not from scratch.",
+    ],
+    prompt: `You are helping me build next year's deadline calendar from lists sent by several teams or countries. I will paste each team's list as I received it.
+
+Combine them into ONE table with these columns:
+- External due date (YYYY-MM-DD)
+- Internal due date: [NUMBER] working days before the external date
+- Team / country
+- What is due
+- Owner (name or role)
+- Source of the date, as the team gave it
+- Status: "Confirmed" or "Needs check"
+
+Rules:
+- Use only dates and details that appear in the lists. Do not invent, estimate or "correct" a deadline from your own knowledge.
+- If a date is ambiguous (e.g. 03/04 could be March or April), write it as given and mark "Needs check".
+- If a row has no owner, leave it blank and mark "Needs check".
+- If the same deadline appears twice, keep one row and note both sources.
+- Flag any internal date that falls on a weekend or in these blackout periods: [YEAR-END CLOSE DATES / HOLIDAY WEEKS].
+
+After the table, give me:
+1. A short list of every "Needs check" row and what exactly is missing
+2. The three busiest weeks of the year by number of deadlines
+
+Team lists:
+"""
+[PASTE EACH TEAM'S LIST HERE, WITH THE TEAM NAME ABOVE IT]
+"""`,
+    tools: ["Claude", "Excel", "Google Calendar"],
+    resources: [
+      {
+        title: "Nager.Holidays: public holidays by country",
+        type: "Tool",
+        url: "https://nagerholidays.com/",
+      },
+      {
+        title: "Import events to Google Calendar (CSV format)",
+        type: "Guide",
+        url: "https://support.google.com/calendar/answer/37118",
+      },
+    ],
+  },
 ];
 
 /** Workflows sorted newest first (ties keep library order). */
