@@ -3367,6 +3367,72 @@ Show me the stats first so I can cut anything I don't want public, then build th
       },
     ],
   },
+{
+    id: "66",
+    title: "Turn Regulatory Update Emails into a Weekly Change Digest",
+    slug: "turn-regulatory-update-emails-into-a-weekly-change-digest",
+    publishedAt: "2026-12-14",
+    description:
+      "Route the alerts, newsletters and authority bulletins you subscribe to into one folder, then let a weekly automation have AI sort them by country and topic and draft a short digest of what changed, when it takes effect and who may need to act. You review the draft before it goes to anyone.",
+    category: "Automation",
+    difficulty: "Intermediate",
+    timeSaved: "Save 1-3 hours/week",
+    audience: [
+      "Compliance, tax and regulatory operations leads",
+      "Program leads coordinating teams in several countries",
+      "Anyone subscribed to more update emails than they can read",
+    ],
+    problem:
+      "Rule changes arrive as a steady stream of emails: authority bulletins, advisor newsletters, vendor alerts, colleagues forwarding 'have you seen this?'. They land between everything else, many repeat the same news, and the one that changes a filing date next quarter gets read late or not at all. Nobody on the team knows which updates someone has already looked at.",
+    solution:
+      "Give updates their own lane. An inbox rule moves every subscription and alert into one folder. Once a week, a scheduled flow gathers that folder's new messages and passes them to AI with fixed instructions: group by country and topic, merge duplicates, pull out the effective date and source, and say plainly when an email doesn't give enough to tell. The output is a draft digest and a few tracker rows, never a send. You check it against the original emails, then share it with the people who own each country or topic.",
+    steps: [
+      "List the update sources you already receive (authority bulletins, advisor newsletters, internal forwards) and create one mail folder for them.",
+      "Add an inbox rule per sender or subject keyword that moves those emails into the folder, so they stop competing with your inbox.",
+      "Run the prompt below by hand on one week of emails first and adjust the countries, topics and digest layout until it reads the way you want.",
+      "Build a scheduled flow (Power Automate, Make or Zapier) that runs once a week, collects the folder's new emails, sends them to AI with the same prompt, and saves the result as a draft email or document.",
+      "Review the draft against the source emails: every effective date and every 'action may be needed' line. Then send it to the owners of each country or topic.",
+      "Add the items that need action to your tracker with an owner and a date, and move the processed emails to an archive folder so next week starts clean.",
+    ],
+    prompt: `You are helping me write a weekly digest of regulatory and rule-change updates. Below are the update emails I received this week, each with its sender, date, subject and body.
+
+Countries / regions I care about: [LIST]
+Topics I care about: [E.G. FILING DEADLINES, RATES, REPORTING FORMATS, E-INVOICING]
+
+Write the digest like this:
+1. One-line summary: how many updates, how many may need action
+2. Grouped by country, then topic. For each update:
+   - What changed, in one or two plain sentences
+   - Effective date, exactly as stated, or "not stated"
+   - Source: sender and email date
+   - "Action may be needed" or "For information", plus one line saying why
+3. A short "Out of scope" list of emails that don't match my countries or topics
+4. A "Could not tell" list of emails too vague to summarise, and what is missing
+
+Rules:
+- Use only what is in the emails. Do not add dates, rates, thresholds or background from your own knowledge.
+- If two emails describe the same change, merge them into one item and list both sources.
+- If an email is a forward with no original text, put it under "Could not tell".
+- Do not give advice on what we should do; just flag that action may be needed.
+
+Emails:
+"""
+[PASTE THIS WEEK'S UPDATE EMAILS HERE]
+"""`,
+    tools: ["Claude", "Power Automate", "Outlook"],
+    resources: [
+      {
+        title: "Manage email messages by using rules in Outlook",
+        type: "Guide",
+        url: "https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook",
+      },
+      {
+        title: "Run a cloud flow on a schedule in Power Automate",
+        type: "Docs",
+        url: "https://learn.microsoft.com/en-us/power-automate/run-scheduled-tasks",
+      },
+    ],
+  },
 ];
 
 /** Workflows sorted newest first (ties keep library order). */
