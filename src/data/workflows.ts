@@ -3367,6 +3367,81 @@ Show me the stats first so I can cut anything I don't want public, then build th
       },
     ],
   },
+{
+    id: "67",
+    title: "Write a Leave Handover Your Cover Can Actually Use",
+    slug: "write-a-leave-handover-your-cover-can-actually-use",
+    publishedAt: "2026-12-21",
+    description:
+      "Turn your open tasks, rough notes and calendar into a short handover before you go on leave: what is due while you're away, who decides what, and what can wait. AI drafts it and lists the gaps; you fill them and walk your cover through it.",
+    category: "Project Management",
+    difficulty: "Beginner",
+    timeSaved: "Save 1-2 hours per handover",
+    audience: [
+      "Project and program leads going on leave",
+      "Operations and compliance coordinators with deadlines in several countries",
+      "Anyone covering for a colleague who wants a better handover",
+    ],
+    problem:
+      "The handover gets written in the last hour before leave. It lists every project but not which three things will need attention, says 'Maria knows the background' without checking that Maria is working that week, and leaves out who can approve what. When teams in other countries keep different holidays, work carries on while you're off, and your cover ends up messaging you or guessing.",
+    solution:
+      "Start from what is due while you're away and work outwards. Give AI your open tasks, your calendar for the leave period and a few rough notes, and have it sort each item into act, watch or wait until you're back. It drafts a short handover with the next step, contact and decision-maker for each item, and lists every gap as a question for you rather than filling it in. You answer the questions, then go through the result with your cover before you leave.",
+    steps: [
+      "Write down your first and last day of leave, who is covering, and what they are allowed to decide without you.",
+      "Export or copy your open tasks and the calendar entries that fall during your leave, plus the first three working days after it. Remove anything your cover shouldn't see, and use only an AI tool approved for your work data.",
+      "Add one rough line per item: where it stands, what could go wrong, who to ask. Then run the prompt below.",
+      "Answer the 'Questions for you' list. Check every date against your tracker, and check that each contact and decision-maker is working while you're away, including public holidays in their country.",
+      "Spend 20 minutes going through the handover with your cover. Ask them to tell you what they would do first; whatever they hesitate on needs another line.",
+      "Set your automatic reply with your return date and your cover's contact, and book a short handback for your first day back.",
+    ],
+    prompt: `You are helping me write a handover for the person covering my work while I am on leave.
+
+My leave: [FIRST DAY] to [LAST DAY]
+Back at work: [DATE]
+Cover: [NAME OR ROLE], who knows this work [WELL / A LITTLE / NOT AT ALL]
+What they can decide without me: [LIST]
+Who decides everything else: [NAME OR ROLE]
+When to contact me on leave: [NEVER / ONLY IF...]
+
+Sort every item below into one of three groups:
+- ACT: something is due, or someone will need an answer, while I am away
+- WATCH: nothing is due, but my cover should know what would turn it into a problem
+- WAIT: it can stay untouched until I am back
+
+Then write the handover:
+1. "Start here": the items that matter most, three at most, one line each
+2. ACT table, in date order: item, due date, current status, next step, contact, who decides
+3. WATCH list: item, the warning sign, what to do if it appears
+4. WAIT list: item names only
+5. "Questions for you": everything missing or unclear that I need to answer before I leave
+
+Rules:
+- Use only what is in my notes. Do not invent dates, names, statuses or next steps.
+- If a detail is missing, write [MISSING] in its place and add it to "Questions for you".
+- If you can't tell which group an item belongs in, put it under "Questions for you" instead of guessing.
+- Write for someone who hasn't followed this work: spell out abbreviations if my notes explain them; if they don't, ask me.
+- Keep sections 1 to 4 under two pages.
+
+After the handover, draft a two-sentence automatic reply with my return date and my cover's contact: [EMAIL]. Do not mention any project or client in it.
+
+My open tasks, calendar entries and notes:
+"""
+[PASTE HERE]
+"""`,
+    tools: ["Claude", "Outlook", "Excel"],
+    resources: [
+      {
+        title: "Handover checklist and email templates (Rebel's Guide to PM)",
+        type: "Guide",
+        url: "https://rebelsguidetopm.com/10-simple-ways-to-prepare-a-holiday-handover-at-work-with-email-templates/",
+      },
+      {
+        title: "Set up automatic replies in Outlook",
+        type: "Guide",
+        url: "https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook",
+      },
+    ],
+  },
 ];
 
 /** Workflows sorted newest first (ties keep library order). */
