@@ -3367,6 +3367,71 @@ Show me the stats first so I can cut anything I don't want public, then build th
       },
     ],
   },
+{
+    id: "68",
+    title: "Check Your Owner Matrix Before the January Deadlines Hit",
+    slug: "check-your-owner-matrix-before-the-january-deadlines-hit",
+    publishedAt: "2026-12-28",
+    description:
+      "Compare your who-owns-what matrix with the people changes you already know about, get a list of gaps (missing backups, leavers still listed, one person covering too much), and draft one short confirmation request per owner. Takes an afternoon in the quiet week, before the first January deadline goes to the wrong person.",
+    category: "Operations",
+    difficulty: "Beginner",
+    timeSaved: "Save 1-2 hours per refresh",
+    audience: [
+      "Operations and program leads coordinating several teams or countries",
+      "Compliance and reporting coordinators",
+      "Anyone who keeps a list of owners, backups and approvers",
+    ],
+    problem:
+      "Most teams keep a matrix of who owns each process, filing or report, with a backup and an approver. It drifts over the year: people leave or change roles, backups are never named, and one capable person ends up covering five areas. You usually find out in January, when a reminder bounces or nobody answers for a deadline.",
+    solution:
+      "Before the new year, give AI the current matrix together with the change signals you already have: a leavers and movers list, recent out-of-office or bounce replies, and any role changes you were told about. It checks every row against those signals and a few simple rules, lists the gaps in one table, and drafts a short note to each owner asking them to confirm their rows. You decide every change and update the matrix yourself.",
+    steps: [
+      "Export the matrix with one row per area: area or country, process, owner, owner email, backup, approver, next deadline, and the date the row was last confirmed if you track it.",
+      "Gather the change signals you already have: leavers and joiners, role changes, extended leave you know about over the deadline period, and any bounced or out-of-office replies from the last few months. Use only information you are allowed to share with your AI tool.",
+      "Paste both into the prompt below. Ask for a gap table first, then one confirmation draft per owner listing only their rows.",
+      "Go through the gap table yourself. Mark each item as fix now, confirm with the owner, or leave as is. Treat anything the AI marks as a guess as unconfirmed.",
+      "Send the confirmation drafts from your own mailbox with a reply-by date at least a week before the first January deadline.",
+      "Update the matrix as replies come in and add a 'last confirmed' date to every row, so next year you can sort by the oldest rows first.",
+    ],
+    prompt: `You are helping me check an owner matrix before next year's deadlines. Below are (A) the current matrix and (B) the people changes I know about.
+
+Check every row of the matrix and flag:
+1. Owner, backup or approver who appears in the changes list as leaving, moved or on leave over the next deadline
+2. Rows with no backup, or where the backup is the same person as the owner
+3. People listed as owner on more than [NUMBER] rows, or owning rows whose deadlines fall in the same week
+4. Missing or inconsistent emails, or names spelled two different ways
+5. Rows last confirmed more than [NUMBER] months ago, or with no confirmation date
+
+Output:
+- First, a gap table: area, process, issue, person affected, and the evidence from list B (or "rule check" if it comes from rules 2-5).
+- Then ONE short email per owner: a friendly two-line opening, a table of only their rows (area, process, backup, approver, next deadline), a request to confirm or correct each row by [REPLY-BY DATE], and a sign-off from [MY NAME].
+
+Do not invent people, emails, roles or dates. Do not guess who should replace anyone. If a match between the two lists is uncertain (for example a similar name), mark it "possible match - check" instead of treating it as confirmed. List any row you could not assess under "Could not check" with the reason.
+
+(A) Owner matrix:
+"""
+[PASTE MATRIX ROWS HERE]
+"""
+
+(B) Known people changes:
+"""
+[PASTE LEAVERS, MOVERS, LEAVE AND BOUNCE NOTES HERE]
+"""`,
+    tools: ["Claude", "Excel", "Outlook or Gmail"],
+    resources: [
+      {
+        title: "Roles and Responsibilities play (Atlassian Team Playbook)",
+        type: "Guide",
+        url: "https://www.atlassian.com/team-playbook/plays/roles-and-responsibilities",
+      },
+      {
+        title: "XLOOKUP function, for matching the matrix against a leavers list",
+        type: "Docs",
+        url: "https://support.microsoft.com/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+      },
+    ],
+  },
 ];
 
 /** Workflows sorted newest first (ties keep library order). */
